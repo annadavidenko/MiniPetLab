@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mini Pet Lab — Find the Right Pet. Build the Perfect Home.</title>
+  <meta name="claude:search" content="Mini Pet Lab is a free, mobile-first helper for aquarium, reptile, amphibian and invertebrate keepers. The home screen is a 2×2 matrix of four big cards: Pick a Pet quiz, Plan &amp; Shop store slip, Is It Safe? checker with a desk weight calculator, and Local &amp; Used pet rules for Canada and the US. Pastel apricot, sage, blue and lavender cards with friendly illustrations." />
+  <meta name="description" content="100% free, ad-free pet & habitat matcher, Trip 1 / Trip 2 pet store shopping lists, tank calculator, 5 Elements Safety Lab, and printable care guides for families and hobbyists across Canada and the US." />
+
+  <!-- Social Share Preview (Facebook / Messenger / Text) -->
+  <meta property="og:title" content="Mini Pet Lab — Find the Right Pet. Build the Perfect Home." />
+  <meta property="og:description" content="Free, ad-free habitat matcher, CAD/USD store lists, tank calculator and 5 Elements Safety Lab for aquariums, reptiles, amphibians, and inverts." />
+  <meta property="og:image" content="https://minipetlab.com/images/og_share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mini Pet Lab logo: a magnifying glass over a leaf" />
+  <meta property="og:url" content="https://minipetlab.com" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#F9FAF7" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== SVG ICON SPRITE (reuse with <svg class="ic"><use href="#i-name"/></svg>) ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10.5 11 5 19.5 4.5 19.5 13 14 19 5 19Z"/><path d="M5 19 13.5 10.5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.2 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.8 6-11Z"/><path d="M9.2 15.2a2.9 2.9 0 0 0 2.6 2.6"/></symbol>
+    <symbol id="i-soil" viewBox="0 0 24 24"><path d="M3 13h18M3 17h18M3 21h18"/><path d="M12 13V7"/><path d="M12 9c-2.8 0-4-1.6-4-4 2.6 0 4 1.4 4 4Zm0-1c0-2.4 1.4-3.8 4-3.8 0 2.4-1.4 3.8-4 3.8Z"/></symbol>
+    <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3"/><path d="M3 12.5h15a3 3 0 1 1-3 3"/><path d="M3 16.5h7"/></symbol>
+    <symbol id="i-rock" viewBox="0 0 24 24"><path d="M3.5 18.5 6.5 10l5-3.5 6.5 2.5 2.5 9.5Z"/><path d="M11.5 6.5 10 12l3.5 2.5M10 12l-3.5-2"/></symbol>
+    <symbol id="i-tank" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10c3 1.6 6 1.6 9 0s6-1.6 9 0"/><path d="M7 19v2M17 19v2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.5-1.5 1.2Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.5 1.5 1.2Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 11.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7.5"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.6" r="1.4" fill="currentColor" stroke="none"/><path d="M6.8 9.4c1.8.6 3.5.9 5.2.9s3.4-.3 5.2-.9M12 10.3v3.6M12 13.9l-2.6 4.6M12 13.9l2.6 4.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  </svg>
+
+  <!-- Top Navigation -->
+
+  <!-- Top bar: stays locked at the top while you scroll -->
+  <header class="site-header no-print">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-go="home" aria-label="Mini Pet Lab home">
+        <img src="images/fav_logo.png" alt="" class="brand-icon" width="36" height="36" />
+        <span>Mini Pet Lab</span>
+      </a>
+      <div class="head-tools">
+        <label class="lang-box" title="Translate this page">
+          <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span class="sr-only">Translate this page</span>
+          <select id="langSelect" aria-label="Translate this page">
+            <option value="">Language ▾</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="zh-CN">简体中文 (Chinese)</option>
+            <option value="zh-TW">繁體中文 (Chinese, Trad.)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="tl">Tagalog</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="pt">Português</option>
+            <option value="it">Italiano</option>
+            <option value="uk">Українська</option>
+            <option value="ko">한국어 (Korean)</option>
+            <option value="fa">فارسی (Farsi)</option>
+            <option value="vi">Tiếng Việt</option>
+          </select>
+        </label>
+        <a id="langBack" class="lang-back" href="https://minipetlab.com/" hidden>English</a>
+        <div class="region-toggle" role="group" aria-label="Country for prices and units" title="Prices &amp; units: Canada or USA">
+          <button type="button" data-region="ca" aria-pressed="true">CA</button>
+          <button type="button" data-region="us" aria-pressed="false">US</button>
+        </div>
+        <div class="a11y-wrap">
+          <button id="a11yBtn" class="calm-btn a11y-btn" type="button" aria-expanded="false" aria-controls="a11yPanel" title="Accessibility: Calm Mode, text size, contrast and more">
+            <svg class="ic" aria-hidden="true"><use href="#i-access"/></svg><span class="a11y-word">Accessibility</span><span class="a11y-dot" aria-hidden="true"></span>
+            <span class="sr-only a11y-sr"></span>
+          </button>
+          <div id="a11yPanel" class="a11y-panel" role="dialog" aria-labelledby="a11yTitle" hidden>
+            <div class="a11y-head">
+              <h2 id="a11yTitle">Accessibility</h2>
+              <button type="button" class="a11y-close" aria-label="Close accessibility options">×</button>
+            </div>
+            <p class="a11y-sub">Make the page easier to see, read and use. Saved on this device only.</p>
+            <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="calm">
+              <span><strong>Calm Mode</strong><small>Fewer pictures, no motion, softer colours</small></span><i class="switch" aria-hidden="true"></i></button>
+            <div class="a11y-row a11y-size" role="group" aria-labelledby="a11ySizeLbl">
+              <span><strong id="a11ySizeLbl">Text size</strong><small>Make all text bigger</small></span>
+              <span class="size-btns">
+                <button type="button" data-size="0" aria-pressed="true" aria-label="Normal text size">A</button>
+                <button type="button" data-size="1" aria-pressed="false" aria-label="Large text">A+</button>
+                <button type="button" data-size="2" aria-pressed="false" aria-label="Extra large text">A++</button>
+              </span>
+            </div>
+            <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="contrast">
+              <span><strong>High contrast</strong><small>Black text on white, strong outlines</small></span><i class="switch" aria-hidden="true"></i></button>
+            <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="font">
+              <span><strong>Easy-read font</strong><small>Clearer letters for dyslexia and low vision</small></span><i class="switch" aria-hidden="true"></i></button>
+            <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="spacing">
+              <span><strong>Wider spacing</strong><small>More room between letters, words and lines</small></span><i class="switch" aria-hidden="true"></i></button>
+            <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="links">
+              <span><strong>Underline all links</strong><small>Makes every link easy to spot</small></span><i class="switch" aria-hidden="true"></i></button>
+            <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="guide">
+              <span><strong>Reading guide</strong><small>A band that follows your finger or mouse</small></span><i class="switch" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-ghost a11y-reset">Reset all</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- ========== HOME: 2×2 Welcome Matrix ========== -->
+    <section id="view-home" class="view home no-print" aria-labelledby="homeTitle">
+      <div class="hero">
+        <h1 id="homeTitle">Small pet, big questions?<br />We did the research. Start here.</h1>
+        <p class="hero-sub">Made for kids, families, and first-time keepers. Pure facts to help you choose, set up safely, and shop smart.</p>
+      </div>
+
+      <div class="matrix">
+        <a href="#quiz" class="m-card m-apricot" data-go="quiz">
+          <img src="images/card-choose.png" alt="" class="m-img illus" width="380" height="304" />
+          <div class="m-text">
+            <span class="m-tag tag-orange">Choose</span>
+            <h2>Pick a Pet</h2>
+            <p class="m-sub">(2-minute match quiz)</p>
+            <p class="m-brief">Find the right creature for your space, weekly time, and lifestyle.</p>
+            <span class="m-btn btn-orange">Start Match Quiz →</span>
+          </div>
+        </a>
+        <a href="#plan" class="m-card m-sage" data-go="plan">
+          <img src="images/icon-twotrips.png" alt="" class="m-img illus" width="300" height="213" />
+          <div class="m-text">
+            <span class="m-tag tag-green">Setup &amp; Shop</span>
+            <h2>Plan &amp; Shop</h2>
+            <p class="m-sub">(costs, timeline &amp; store list)</p>
+            <p class="m-brief">Get setup costs, a 4-step timeline, and a printable store list.</p>
+            <span class="m-btn btn-pine">Build My Store List →</span>
+          </div>
+        </a>
+        <a href="#safety" class="m-card m-mist" data-go="safety">
+          <img src="images/icon-safety.png" alt="" class="m-img illus" width="340" height="303" />
+          <div class="m-text">
+            <span class="m-tag tag-blue">Safety Lab</span>
+            <h2>Is It Safe?</h2>
+            <p class="m-sub">(water, plants, rocks &amp; desk)</p>
+            <p class="m-brief">Check toxic plants, water tests, soil mixes, and how much weight your desk can hold.</p>
+            <span class="m-btn btn-blue">Check Safety Lab →</span>
+          </div>
+        </a>
+        <a href="#local" class="m-card m-lavender" data-go="local">
+          <img src="images/icon-local.png" alt="" class="m-img illus" width="340" height="305" />
+          <div class="m-text">
+            <span class="m-tag tag-lav">Rules &amp; Gear</span>
+            <h2>Local &amp; Used</h2>
+            <p class="m-sub">(local rules &amp; secondhand gear)</p>
+            <p class="m-brief">Check your city's pet rules, find shops and vets, and buy used gear safely.</p>
+            <span class="m-btn btn-lav">See Rules &amp; Gear →</span>
+          </div>
+        </a>
+      </div>
+      <p class="home-words"><a href="#words" data-go="words"><img src="images/icon-dictionary.png" alt="" class="hw-ic" width="28" height="24" /> New to the hobby? Look up terms in the Hobby Dictionary</a><span class="hw-sep" aria-hidden="true"> · </span><a href="#passport" data-go="passport"><img src="images/icon-passport.png" alt="" class="hw-ic" width="28" height="28" /> Make a Pet Passport</a></p>
+      <a href="#community-lab" data-go="community-lab" class="cl-banner">
+        <img src="images/icon-odd-tools.png" alt="" width="64" height="62" />
+        <span><strong>Nerd Out &amp; Share Hacks</strong><span>Found an odd tool that works? Got data or suggestions? Start here →</span></span>
+      </a>
+    </section>
+
+    <!-- ========== VIEW: Pick a Pet — Match Quiz ========== -->
+    <section id="view-quiz" class="view no-print" hidden aria-labelledby="title-quiz">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-quiz" class="view-title" tabindex="-1">Pick a Pet — Match Quiz</h2>
+      </div>
+      <div class="view-body">
+        <div class="jump-bar no-print">
+          <label for="jumpQuiz" class="jump-lbl">Jump straight to a pet</label>
+          <input type="search" id="jumpQuiz" class="jump-input" placeholder="Type a pet… (e.g., gecko, shrimp, snake)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="jumpQuizList" aria-autocomplete="list" />
+          <ul id="jumpQuizList" class="jump-list" role="listbox" hidden></ul>
+        </div>
+        <div class="quiz-mode pill-row" role="group" aria-label="Choose a quiz">
+          <button type="button" class="pill-btn active" data-qmode="pet" aria-pressed="true">Match a Pet</button>
+          <button type="button" class="pill-btn" data-qmode="eco" aria-pressed="false">Match an Ecosystem</button>
+          <button type="button" class="pill-btn" data-qmode="room" aria-pressed="false">Room &amp; Air</button>
+        </div>
+        <p class="view-lead" id="quizLead">No idea what suits your room? Pick what feels right—we'll show your top 3 matches.</p>
+
+      <!-- Quiz 2: ecosystem & sensory vibe -->
+      <div class="panel eco-quiz" id="ecoQuiz" hidden>
+        <p class="small-muted">Four quick questions about how you want your room to <em>feel</em>—including plant-only and stone-only setups.</p>
+        <div class="quiz-group"><p class="quiz-label" id="eq-vibe">1. What feels best to you?</p><div class="pill-row" data-eq="vibe" role="group" aria-labelledby="eq-vibe"></div></div>
+        <div class="quiz-group"><p class="quiz-label" id="eq-element">2. Main element</p><div class="pill-row" data-eq="element" role="group" aria-labelledby="eq-element"></div></div>
+        <div class="quiz-group"><p class="quiz-label" id="eq-care">3. Care pace</p><div class="pill-row" data-eq="care" role="group" aria-labelledby="eq-care"></div></div>
+        <div class="quiz-group"><p class="quiz-label" id="eq-fauna">4. Living creatures?</p><div class="pill-row" data-eq="fauna" role="group" aria-labelledby="eq-fauna"></div></div>
+        <button id="runEcoBtn" type="button" class="btn btn-orange">Show My Ecosystem Matches →</button>
+        <div id="ecoResults" class="matches-grid" aria-live="polite"></div>
+        <p class="small-muted mt-1">Sensory notes describe what you'll see, hear, smell or feel—general wellbeing ideas, not health claims.</p>
+      </div>
+
+      <!-- Quiz 3: Room & Air check -->
+      <div class="panel room-quiz" id="roomQuiz" hidden>
+        <p class="small-muted">Eight quick questions about the room itself—air, light, surfaces and who uses it. You'll get your top 2 upgrades and a printable summary. Nothing is saved.</p>
+        <div id="roomQs"></div>
+        <button id="runRoomBtn" type="button" class="btn btn-orange">Show My Room Upgrades →</button>
+        <div id="roomResult" aria-live="polite"></div>
+      </div>
+
+      <div class="panel" id="petQuiz">
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-vibe">1. What do you want to look at every day?</p>
+          <div class="pill-row" data-question="vibe" role="group" aria-labelledby="q-vibe">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Surprise Me</button>
+            <button type="button" class="pill-btn" data-value="water" aria-pressed="false">Underwater Garden</button>
+            <button type="button" class="pill-btn" data-value="jungle" aria-pressed="false">Mini Jungle</button>
+            <button type="button" class="pill-btn" data-value="desert" aria-pressed="false">Warm Desert Rocks</button>
+            <button type="button" class="pill-btn" data-value="tiny" aria-pressed="false">Tiny Weird Movers</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-time">2. Weekly care time you can realistically give:</p>
+          <div class="pill-row" data-question="time" role="group" aria-labelledby="q-time">
+            <button type="button" class="pill-btn active" data-value="low" aria-pressed="true">Under 30 min / wk</button>
+            <button type="button" class="pill-btn" data-value="med" aria-pressed="false">1–2 hrs / wk</button>
+            <button type="button" class="pill-btn" data-value="high" aria-pressed="false">3+ hrs / wk</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-space">3. Where will it live?</p>
+          <div class="pill-row" data-question="space" role="group" aria-labelledby="q-space">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Not sure yet</button>
+            <button type="button" class="pill-btn" data-value="1" aria-pressed="false">Desk corner (under 1 ft)</button>
+            <button type="button" class="pill-btn" data-value="2" aria-pressed="false">Dresser / nightstand (2 ft)</button>
+            <button type="button" class="pill-btn" data-value="4" aria-pressed="false">Dedicated stand (3–4 ft)</button>
+          </div>
+          <p class="small-muted mt-1">Tanks get heavy fast—check your furniture with <a href="#safety" data-go="safety" data-opentab="calc" class="inline-link">Will My Desk Hold It?</a></p>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-hand">4. Watch-only or gentle handling?</p>
+          <div class="pill-row" data-question="handling" role="group" aria-labelledby="q-hand">
+            <button type="button" class="pill-btn active" data-value="watch" aria-pressed="true">Watch-Only (Living Art)</button>
+            <button type="button" class="pill-btn" data-value="hold" aria-pressed="false">Gentle Handling OK</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-food">5. The "Ew" Filter (Feeding comfort):</p>
+          <div class="pill-row" data-question="food" role="group" aria-labelledby="q-food">
+            <button type="button" class="pill-btn active" data-value="nobugs" aria-pressed="true">Pellets / Powders Only (No Bugs!)</button>
+            <button type="button" class="pill-btn" data-value="bugs" aria-pressed="false">Live Bugs &amp; Worms Are Fine</button>
+            <button type="button" class="pill-btn" data-value="mice" aria-pressed="false">Frozen Mice Are Fine</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-awake">6. Will you see it awake?</p>
+          <div class="pill-row" data-question="awake" role="group" aria-labelledby="q-awake">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Don't mind</button>
+            <button type="button" class="pill-btn" data-value="day" aria-pressed="false">Daytime</button>
+            <button type="button" class="pill-btn" data-value="night" aria-pressed="false">Evening / Night</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-life">7. How many years can your family commit?</p>
+          <div class="pill-row" data-question="life" role="group" aria-labelledby="q-life">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Not sure yet</button>
+            <button type="button" class="pill-btn" data-value="short" aria-pressed="false">Under 5 yrs</button>
+            <button type="button" class="pill-btn" data-value="mid" aria-pressed="false">5–15 yrs</button>
+            <button type="button" class="pill-btn" data-value="long" aria-pressed="false">15+ yrs</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-family">8. Family check <span class="small-muted">(optional, pick any)</span></p>
+          <div class="pill-row family-row" role="group" aria-labelledby="q-family">
+            <label class="pill-check"><input type="checkbox" value="under5" /> <span>Child under 5 at home</span></label>
+            <label class="pill-check"><input type="checkbox" value="risk" /> <span>Someone 65+, pregnant, or with a weak immune system</span></label>
+            <label class="pill-check"><input type="checkbox" value="noac" /> <span>No AC in summer</span></label>
+            <label class="pill-check"><input type="checkbox" value="travel" /> <span>Away often / travel a lot</span></label>
+            <label class="pill-check"><input type="checkbox" value="moving" /> <span>Renting or moving soon</span></label>
+            <label class="pill-check"><input type="checkbox" value="zerobug" /> <span>Zero bugs (no insects at all)</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-allergy">9. Allergies or sensitivities at home? <span class="small-muted">(optional, pick any)</span></p>
+          <div class="pill-row allergy-row" role="group" aria-labelledby="q-allergy">
+            <label class="pill-check"><input type="checkbox" value="hay" /> <span>Grass / Hay</span></label>
+            <label class="pill-check"><input type="checkbox" value="dander" /> <span>Dander / Fur</span></label>
+            <label class="pill-check"><input type="checkbox" value="insects" /> <span>Live insects / asthma</span></label>
+            <label class="pill-check"><input type="checkbox" value="dust" /> <span>Dust</span></label>
+            <label class="pill-check"><input type="checkbox" value="shellfish" /> <span>Shellfish</span></label>
+            <label class="pill-check"><input type="checkbox" value="latex" /> <span>Latex</span></label>
+          </div>
+        </div>
+
+        <button id="runQuizBtn" type="button" class="btn btn-orange">Show My Top 3 Matches →</button>
+        <p id="allergyNote" class="allergy-note hidden" aria-live="polite"></p>
+
+        <div id="quizFallback" class="quiz-fallback hidden" aria-live="polite"></div>
+        <div id="quizResults" class="matches-grid" aria-live="polite"></div>
+        <div id="quizAfter" class="quiz-after hidden">
+          <button type="button" id="compareTopBtn" class="btn btn-ghost">Compare these side by side ↓</button>
+        </div>
+      </div>
+
+      <!-- Compare 2–3 species -->
+      <section id="compareBox" class="panel compare-box" aria-labelledby="compare-h">
+        <h3 id="compare-h">Compare 2–3 Species</h3>
+        <p class="small-muted">Pick up to three pets to see them side by side.</p>
+        <div class="compare-picks">
+          <label class="control-item"><span class="lbl">Pet 1</span><select id="cmp1"></select></label>
+          <label class="control-item"><span class="lbl">Pet 2</span><select id="cmp2"></select></label>
+          <label class="control-item"><span class="lbl">Pet 3 (optional)</span><select id="cmp3"></select></label>
+        </div>
+        <div id="compareTable" class="compare-table" aria-live="polite"></div>
+      </section>
+
+      <!-- Snake Reality Check -->
+      <details id="snakeCheck" class="panel think-twice">
+        <summary><strong>Snake Reality Check</strong> <span class="small-muted">sizes, who can share a tank, and which snakes aren't for beginners</span></summary>
+        <div id="snakeCheckList" class="think-list"></div>
+        <ul class="snake-notes small-muted" id="snakeNotes"></ul>
+        <p class="tip-note">Laws differ by province, state and city—check local rules before buying any snake.</p>
+      </details>
+
+      <!-- Think Twice -->
+      <details class="panel think-twice">
+        <summary><strong>Think Twice Before Buying</strong> <span class="small-muted">4 popular pets that are harder than they look</span></summary>
+        <div id="thinkTwiceList" class="think-list"></div>
+        <p class="tip-note mt-1"><strong>Healthy hobby check-in:</strong> enjoy one stable setup for 90 days before adding another, and set a monthly hobby budget. More tanks means more chores, costs and lives in your care.</p>
+      </details>
+
+      <!-- Low-energy & accessible care -->
+      <details id="lowEnergy" class="panel think-twice">
+        <summary><strong>Low-Energy &amp; Accessible Care</strong> <span class="small-muted">small changes that make keeping easier for every body</span></summary>
+        <div class="think-list">
+          <div class="think-item"><h4>Desk-height setups</h4><p>Put the tank where you can reach it sitting down. Use a small jug or a siphon with a pump bulb for water changes—no heavy lifting or bending.</p></div>
+          <div class="think-item"><h4>Sealed or self-watering jars</h4><p>A closed moss jar or terrarium recycles its own water—no daily misting. Open it for a few minutes once or twice a week.</p></div>
+          <div class="think-item"><h4>Marimo moss balls</h4><p>Ultra-forgiving: no filter, no heater. Cool water, indirect light and a water change every 1–2 weeks. Never dump the water or old balls outdoors—invasive zebra mussels have been found hiding in some marimo.</p></div>
+          <div class="think-item"><h4>Start with a $0 jar</h4><p>The Forager Window Jar below is a great first step with almost no daily work.</p></div>
+        </div>
+      </details>
+
+      <!-- $0 Forager Window Jar -->
+      <details id="foragerJar" class="panel think-twice jar-box">
+        <summary><img src="images/icon-forager-jar.png" alt="" class="sum-ic" width="56" height="53" /><strong>$0 Forager Window Jar &amp; Marimo</strong> <span class="small-muted">a living mini-garden for renters, no-pet homes, or a first step</span></summary>
+        <div class="jar-body">
+          <p>No animals, no cost, no landlord problems—just a jar, a few stones and a pinch of moss. It teaches the same skills as a terrarium: light, water, air and patience.</p>
+          <ol class="jar-steps">
+            <li><strong>Jar:</strong> any clear glass jar with a lid (a pasta-sauce jar works). Wash well and rinse away all soap.</li>
+            <li><strong>Stones:</strong> a thin layer of small local pebbles on the bottom for drainage. Scrub and rinse them first.</li>
+            <li><strong>Moss:</strong> a small piece of hardy native moss (cushion, mood or fern moss) from your own yard or with permission. Never collect in parks or protected areas, and leave most of the patch behind.</li>
+            <li><strong>Water:</strong> mist with rain, filtered or dechlorinated water until damp, not soggy.</li>
+            <li><strong>Light:</strong> bright window, but out of hot direct sun—a closed jar in the sun cooks.</li>
+            <li><strong>Air:</strong> open the lid for a few minutes once or twice a week. Fuzzy white mold? Air it out more and remove the fuzzy bit.</li>
+          </ol>
+          <p class="tip-note"><strong>Marimo moss balls</strong> are the jar's water twin: a glass of cool water, indirect light, a water change every 1–2 weeks—no filter, no heater. Never dump the water or old balls outdoors.</p>
+          <h4 class="jar-fix-h">Jar troubleshooting</h4>
+          <ol class="jar-flow" aria-label="Jar troubleshooting flowchart">
+            <li><span class="jf-q">Too wet or foggy all day?</span><span class="jf-arrow" aria-hidden="true">→</span><span class="jf-a">Open the lid for 20 minutes, then close.</span></li>
+            <li><span class="jf-q">Too dry or crispy?</span><span class="jf-arrow" aria-hidden="true">→</span><span class="jf-a">Mist with distilled or rain water.</span></li>
+            <li><span class="jf-q">Fuzzy white mold?</span><span class="jf-arrow" aria-hidden="true">→</span><span class="jf-a">Wipe it off with a cotton swab and air the jar (or add springtails if bugs are OK).</span></li>
+            <li><span class="jf-q">Moss turning yellow or brown?</span><span class="jf-arrow" aria-hidden="true">→</span><span class="jf-a">Move it out of direct sun to bright, indirect light.</span></li>
+          </ol>
+          <p class="small-muted">Missed a misting? Native mosses go dormant (brown or grey) instead of dying—mist again and most green up within days. Wash hands after handling soil or moss.</p>
+        </div>
+      </details>
+      </div>
+    </section>
+    <!-- ========== VIEW: Plan &amp; Shop — Store List ========== -->
+    <section id="view-plan" class="view " hidden aria-labelledby="title-plan">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-plan" class="view-title" tabindex="-1">Plan &amp; Shop — Store List</h2>
+      </div>
+      <div class="view-body">
+        <div class="jump-bar no-print">
+          <label for="jumpPlan" class="jump-lbl">Jump straight to a pet</label>
+          <input type="search" id="jumpPlan" class="jump-input" placeholder="Type a pet… (e.g., gecko, shrimp, snake)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="jumpPlanList" aria-autocomplete="list" />
+          <ul id="jumpPlanList" class="jump-list" role="listbox" hidden></ul>
+        </div>
+        <p class="view-lead no-print">Pick your creature to get a printable store list, a price estimate, and a start-to-end timeline.</p>
+        <div class="no-print"><p class="ethos-note"><strong>Our materials ethos:</strong> We prioritize natural, lasting materials—glass, stone, ceramic, real wood, and live plants—and avoid unnecessary plastics wherever possible.</p></div>
+
+      <div class="panel controls-bar no-print">
+        <div class="control-item">
+          <label for="speciesSelect">1. Creature</label>
+          <select id="speciesSelect"></select>
+        </div>
+        <div class="control-item">
+          <label for="ageSelect">2. Age</label>
+          <select id="ageSelect">
+            <option value="juvenile">Baby / Juvenile</option>
+            <option value="adult">Adult</option>
+          </select>
+        </div>
+        <div class="control-item">
+          <label for="styleSelect">3. Setup Style</label>
+          <select id="styleSelect">
+            <option value="simple">Simple Starter Setup</option>
+            <option value="bioactive">Living Plants &amp; Clean-Up Bugs (Bioactive)</option>
+          </select>
+        </div>
+        <div class="control-item checkbox-wrap">
+          <label class="toggle-label">
+            <input type="checkbox" id="shortcutToggle" />
+            <span>Add "I Really Want It" Time-Saving Shortcuts</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Printable Sheet Output -->
+      <article id="careSheet" class="sheet-card">
+        <div class="print-only print-header">
+          <img src="images/1_logo.png" alt="MiniPetLab.com" class="print-logo" />
+          <div>
+            <strong>MiniPetLab.com — Free Store List &amp; Care Guide</strong><br />
+            <small>Specs-first · Zero sponsors · Verify shelf prices in-store · General guidance, not vet advice · Care facts last checked Dec 2026</small>
+          </div>
+        </div>
+
+        <div class="sheet-top">
+          <div>
+            <span id="sheetCategory" class="door-tag tag-green"></span>
+            <span id="sheetDifficulty" class="door-tag tag-orange"></span>
+            <span id="sheetLegal" class="door-tag tag-red hidden">⚠ Banned in some areas</span>
+            <h3 id="sheetTitle"></h3>
+            <p id="sheetSci" class="sci-name"></p>
+          </div>
+          <div class="sheet-actions no-print">
+            <button type="button" class="btn btn-green btn-ic print-btn">
+              <svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print / Save PDF
+            </button>
+            <button type="button" class="btn btn-ghost btn-ic share-btn">
+              <svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Share / Copy List
+            </button>
+          </div>
+        </div>
+
+        <!-- Bylaw Warning (shown only when relevant) -->
+        <div id="bylawBox" class="alert-box hidden">
+          <strong>Check Local Rules Before Buying:</strong> Some cities, provinces and states restrict snakes, certain lizards, amphibians, or spiders.
+          <div class="bylaw-links">
+            <a href="#local" data-go="local" data-focus="cityInput" class="no-print">Check my city's rules →</a>
+            <a class="region-ca" href="https://www.ontario.ca/page/collect-breed-buy-or-sell-live-reptile-or-amphibian" target="_blank" rel="noopener">Ontario Provincial Rules ↗</a>
+            <a class="region-ca" href="https://reptileexpo.ca/bylaws" target="_blank" rel="noopener">Canadian City Bylaws ↗</a>
+          </div>
+          <label class="lease-check"><input type="checkbox" /> I checked my city bylaw &amp; lease/condo rules.</label>
+        </div>
+
+        <!-- Family safety (hygiene, power, never release) -->
+        <div id="safetyBox" class="safety-box"></div>
+
+        <!-- Lifespan Timeline -->
+        <div class="timeline-box">
+          <h4>Start-to-End Lifetime Timeline</h4>
+          <div id="timelineSteps" class="timeline-grid"></div>
+          <p id="ageNote" class="age-note hidden"></p>
+        </div>
+
+        <!-- Trip 1 & Trip 2 -->
+        <div class="trips-why no-print">
+          <img src="images/icon-twotrips.png" alt="" class="illus" width="120" height="120" />
+          <p><strong>Why 2 store trips?</strong> The home has to be ready and stable <em>before</em> the animal arrives. Trip 1 builds the home today. Trip 2 brings the pet home once the home passes its checks.</p>
+        </div>
+        <div class="trips-grid">
+          <div class="trip-box bg-mist">
+            <h4>Trip 1: Buy Today (Build the Home First)</h4>
+            <p id="waitReminder" class="wait-note"></p>
+            <p id="growNote" class="grow-note hidden"></p>
+            <ul id="trip1List" class="check-list"></ul>
+          </div>
+          <div class="trip-box bg-sage">
+            <h4>Trip 2: Buy Later (Creature &amp; Food)</h4>
+            <ul id="trip2List" class="check-list"></ul>
+            <h4 class="sub-h4">3 Beginner Traps to Skip</h4>
+            <ul id="trapsList"></ul>
+          </div>
+        </div>
+
+        <!-- Ethical Shortcuts Box -->
+        <div id="shortcutBox" class="shortcut-box hidden">
+          <h4>Ethical Time-Saving Shortcuts (+Upfront Cost, Saves Weekly Time)</h4>
+          <p class="shortcut-note">Shortcuts save weekly time, not money—automating a habitat costs more on Day 1.</p>
+          <ul id="shortcutList"></ul>
+        </div>
+
+        <!-- Price estimate (CAD or USD) -->
+        <div class="price-bar">
+          <div>
+            <span>Trip 1 Setup (Approx.)</span>
+            <strong id="priceSetup"></strong>
+          </div>
+          <div>
+            <span>Trip 2 Animal &amp; Food</span>
+            <strong id="priceAnimal"></strong>
+          </div>
+          <div>
+            <span>Monthly Upkeep</span>
+            <strong id="priceMonthly"></strong>
+          </div>
+          <div class="price-life">
+            <span id="priceLifeLabel">Over its life (about)</span>
+            <strong id="priceLife"></strong>
+          </div>
+        </div>
+        <p id="priceNote" class="price-disclaimer"></p>
+
+        <!-- Staff Notes Box for Printing -->
+        <div class="staff-notes">
+          <strong>Pet Store Staff Notes / Special-Order Info:</strong>
+          <div class="notes-lines"></div>
+        </div>
+        <p class="sheet-review">Care facts last checked: Dec 2026 · General guidance, not vet advice.</p>
+        <div class="sheet-actions sheet-actions-bottom no-print">
+          <button type="button" class="btn btn-green btn-ic print-btn"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost btn-ic share-btn"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Share / Copy List</button>
+          <button type="button" class="btn btn-ghost btn-ic" id="toPassportBtn"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg> Make a Passport for This Pet</button>
+        </div>
+      </article>
+
+      <!-- Living With It (after you buy) -->
+      <section id="livingBox" class="panel living-box no-print" aria-labelledby="living-h">
+        <h3 id="living-h">Living With It: <span id="livingName"></span></h3>
+        <p class="small-muted">The everyday routine after you bring it home—print the chart for the fridge.</p>
+        <div id="ecoBox" class="eco-box"></div>
+        <div id="fridgeChart" class="fridge-chart"></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-green btn-ic" id="printFridgeBtn"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print Fridge Chart</button>
+        </div>
+        <details id="bareMin" class="think-twice bare-min mt-1">
+          <summary><strong>Sick, Swamped, or Low-Energy? (Bare-Minimum Mode)</strong> <span class="small-muted">what to do on rough days—no guilt</span></summary>
+          <div class="bm-body">
+            <h4>1. The 2-minute non-negotiables (do only this)</h4>
+            <p id="bmMine" class="bm-mine"></p>
+            <ul class="clean-list" id="bmAll"></ul>
+            <h4>2. Bouncing back (without crashing the tank)</h4>
+            <p><strong>Don't guilt-clean.</strong> Never do a 100% water change or scrub all the filter media and substrate at once—that wipes out the good bacteria. Do a normal 25–30% water change, wipe the front glass, and ease back into normal feeding. Don't double-feed to “make up for it.”</p>
+            <h4>3. If a rough week turns into a rough month</h4>
+            <p>If you can't keep up with water, heat or misting for 2–3+ weeks, that's OK. Hand a friend the <a href="#local" class="inline-link" data-openform="sitter">Pet-Sitter Care &amp; Vet Consent</a>, or use the <a href="#local" class="inline-link" data-openform="rehome">Safe Rehoming Agreement</a>. Asking for help is good husbandry.</p>
+          </div>
+        </details>
+        <details id="first48Box" class="think-twice mt-1">
+          <summary><strong>First 48 Hours</strong> <span class="small-muted">bringing it home calmly</span></summary>
+          <ul id="first48List" class="clean-list first48"></ul>
+        </details>
+        <details id="snakeLadder" class="think-twice mt-1">
+          <summary><strong>10-Day Snake Handling Ladder</strong> <span class="small-muted">build trust one small step at a time</span></summary>
+          <ol class="ladder">
+            <li><span class="ld-day">Days 1–3</span><span>Quiet presence: sit near the glass, move slowly, no touching. Let it see you without anything happening.</span></li>
+            <li><span class="ld-day">Days 4–5</span><span>Gentle tap with a soft brush or snake hook before opening up—it learns "this isn't feeding time."</span></li>
+            <li><span class="ld-day">Days 6–7</span><span>Brief one-finger support: let it slide over a hand inside the enclosure for a minute or two.</span></li>
+            <li><span class="ld-day">Days 8–10</span><span>Calm, short full hold: support the whole body, low over a bed or couch, 5 minutes or less.</span></li>
+          </ol>
+          <p class="tip-note">Hissing is usually communication (“give me space”), not aggression.</p>
+          <p class="small-muted">Skip handling for 48 hours after a meal and while it's in shed (cloudy blue eyes). Wash hands after every session. Hissing or striking? Go back a step.</p>
+        </details>
+        <details id="feederBox" class="think-twice mt-1">
+          <summary><strong>Feeder-Insect Care</strong> <span class="small-muted">keep crickets, roaches &amp; flies alive and healthy</span></summary>
+          <div id="feederList" class="think-list"></div>
+        </details>
+        <details id="blackoutBox" class="think-twice mt-1">
+          <summary><strong>Winter Blackout Kit</strong> <span class="small-muted" id="blackoutLabel"></span></summary>
+          <div id="blackoutKit"></div>
+          <p class="small-muted"><a href="#local" data-go="local" data-focus="breakerBox" class="inline-link">Print the 1-page breaker-box sheet →</a></p>
+        </details>
+        <details class="think-twice mt-1">
+          <summary><strong>Power Outage &amp; Seasons</strong> <span class="small-muted">winter storms, summer heat, dry furnace air</span></summary>
+          <div id="seasonList" class="think-list"></div>
+        </details>
+      </section>
+
+      <!-- What's missing in my setup? -->
+      <details id="gapBox" class="panel think-twice no-print">
+        <summary><strong>What's Missing in My Setup?</strong> <span class="small-muted">tick what you have—see the gaps that matter most</span></summary>
+        <div class="gap-body">
+          <p class="quiz-label">1. Your setup</p>
+          <div class="pill-row" id="gapType" role="group" aria-label="Setup type"></div>
+          <p class="quiz-label mt-1">2. What you already have</p>
+          <div id="gapItems" class="gap-items"></div>
+          <p class="quiz-label mt-1">3. Your energy this month</p>
+          <div class="pill-row" id="gapEnergy" role="group" aria-label="Energy level"></div>
+          <div id="gapResult" class="gap-result" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <!-- Budget sourcing & safe sanitizing -->
+      <details id="budgetBox" class="panel think-twice no-print">
+        <summary><img src="images/icon-sourcing.png" alt="" class="sum-ic" width="56" height="54" /><strong>Skip the Pet-Store Markup</strong> <span class="small-muted">where to buy hardscape &amp; supplies for less, and how to clean them safely</span></summary>
+        <div class="budget-body">
+          <div class="budget-grid">
+            <div class="think-item"><h4>Garden centres &amp; compost yards</h4><p>Bulk slate, river stone, organic topsoil and washed play sand.</p></div>
+            <div class="think-item"><h4>Big-box hardware stores</h4><p>Ceramic and slate tiles, PVC pipe hides, outlet timers and stainless steel mesh.</p></div>
+            <div class="think-item"><h4>Craft &amp; dollar stores</h4><p>Glass jars, ceramic bowls, silicone trays and soft paintbrushes.</p></div>
+          </div>
+          <p class="ask-line"><strong>Ask before you buy:</strong> “Is this 100% untreated, with zero pesticides, fertilizers, dyes, sealants or glues?” If nobody knows, skip it.</p>
+          <h4 class="mt-1">Safe sanitizing rules</h4>
+          <ul class="clean-list">
+            <li><strong>Wood &amp; leaf litter:</strong> bake at 200–250°F (95–120°C) for 30–60 minutes on a lined tray. Stay nearby—dry wood can scorch.</li>
+            <li><strong>Rocks &amp; stones:</strong> <strong>never bake or boil them</strong>—trapped moisture turns to steam and can make stones crack or explode. Scrub with hot tap water and white vinegar or 3% hydrogen peroxide, then rinse well.</li>
+            <li><strong>Vinegar fizz?</strong> That stone has limestone in it—keep it out of soft-water tanks and bioactive soil.</li>
+          </ul>
+        </div>
+      </details>
+      </div>
+    </section>
+    <!-- ========== VIEW: Is It Safe? — Safety Lab ========== -->
+    <section id="view-safety" class="view no-print" hidden aria-labelledby="title-safety">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-safety" class="view-title" tabindex="-1">Is It Safe? — Safety Lab</h2>
+      </div>
+      <div class="view-body">
+        <p class="view-lead">Check if plants, water, soil, room air, or rocks are safe—then check your desk can hold the tank.</p>
+
+      <div class="panel">
+        <div class="element-tabs" role="tablist" aria-label="Safety Lab tools">
+          <button type="button" class="tab-btn active" id="tabbtn-plants" data-tab="plants" role="tab" aria-selected="true" aria-controls="tab-plants">
+            <svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Plants</button>
+          <button type="button" class="tab-btn" id="tabbtn-water" data-tab="water" role="tab" aria-selected="false" aria-controls="tab-water" tabindex="-1">
+            <svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>Water</button>
+          <button type="button" class="tab-btn" id="tabbtn-soil" data-tab="soil" role="tab" aria-selected="false" aria-controls="tab-soil" tabindex="-1">
+            <svg class="ic" aria-hidden="true"><use href="#i-soil"/></svg>Soil</button>
+          <button type="button" class="tab-btn" id="tabbtn-air" data-tab="air" role="tab" aria-selected="false" aria-controls="tab-air" tabindex="-1">
+            <svg class="ic" aria-hidden="true"><use href="#i-air"/></svg>Air &amp; Heat</button>
+          <button type="button" class="tab-btn" id="tabbtn-rocks" data-tab="rocks" role="tab" aria-selected="false" aria-controls="tab-rocks" tabindex="-1">
+            <svg class="ic" aria-hidden="true"><use href="#i-rock"/></svg>Rocks</button>
+          <button type="button" class="tab-btn tab-calc" id="tabbtn-calc" data-tab="calc" role="tab" aria-selected="false" aria-controls="tab-calc" tabindex="-1">
+            <svg class="ic" aria-hidden="true"><use href="#i-tank"/></svg>Desk &amp; Weight</button>
+        </div>
+
+
+        <!-- TAB 1: PLANTS -->
+        <div id="tab-plants" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-plants">
+          <div class="tab-intro"><img src="images/el-plants.png" alt="" class="illus" width="96" height="96" /><p><strong>Plants:</strong> which live plants are safe in water, in a humid jungle tank, or in a dry desert tank.</p></div>
+          <div class="search-row">
+            <input type="search" id="plantSearch" placeholder="Search a plant (e.g., Pothos, Rotala, Peace Lily, Anubias, Moss)…" aria-label="Search plants" />
+          </div>
+          <div id="plantResults" class="rock-grid"></div>
+          <div class="plant-notes">
+            <div class="plant-note"><h4>Terrarium moss &amp; foliage</h4>
+              <ul>
+                <li><strong>Pillow, mood &amp; fern moss</strong> — soft green ground cover for humid tanks and jars.</li>
+                <li><strong>Sphagnum moss</strong> — the “lung” of the terrarium: it soaks up extra water and slowly releases humidity.</li>
+                <li><strong>Fittonia (nerve plant)</strong> — drooping leaves mean it's thirsty; it perks up within hours of watering.</li>
+                <li><strong>Carnivorous plants</strong> — distilled, rain or RO water only; tap-water minerals slowly kill them.</li>
+              </ul></div>
+            <div class="plant-note shrimp-note"><h4>Shrimp-safe plants</h4>
+              <ul>
+                <li><strong>Java moss</strong> — baby shrimp hide and graze in it.</li>
+                <li><strong>Anubias</strong> &amp; <strong>Bucephalandra</strong> — tie to wood or stone; never bury the rhizome.</li>
+                <li><strong>Subwassertang</strong> — a lacy liverwort that grows into soft grazing mats.</li>
+              </ul>
+              <p class="warn-strong">No copper fertilizers—copper kills shrimp and snails. Check the label for “Cu” or “copper”.</p></div>
+          </div>
+          <p class="tip-note mt-1"><strong>Dormant, not dead:</strong> hardy native mosses (cushion, mood and fern moss) turn brown or grey and go dormant if you miss a misting. Mist again and most green up within days.</p>
+        </div>
+
+        <!-- TAB 2: WATER PARAMETER DECODER -->
+        <div id="tab-water" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-water">
+          <div class="tab-intro"><img src="images/el-water.png" alt="" class="illus" width="96" height="96" /><p><strong>Water:</strong> type in the numbers from your test strip or test kit for a plain-English check. Ammonia &amp; nitrite are fresh waste (should be 0). Nitrate is old waste (keep it under 40).</p></div>
+          <div class="water-inputs">
+            <div class="control-item">
+              <label for="wAmmonia">Ammonia (ppm)</label>
+              <input type="number" inputmode="decimal" id="wAmmonia" step="0.25" min="0" value="0" />
+            </div>
+            <div class="control-item">
+              <label for="wNitrite">Nitrite (ppm)</label>
+              <input type="number" inputmode="decimal" id="wNitrite" step="0.25" min="0" value="0" />
+            </div>
+            <div class="control-item">
+              <label for="wNitrate">Nitrate (ppm)</label>
+              <input type="number" inputmode="decimal" id="wNitrate" step="5" min="0" value="10" />
+            </div>
+            <div class="control-item">
+              <label for="wPh">pH Level</label>
+              <input type="number" inputmode="decimal" id="wPh" step="0.2" min="4" max="10" value="7.2" />
+            </div>
+          </div>
+          <label class="toggle-label water-new"><input type="checkbox" id="wNoAnimals" /> <span>No animals in the tank yet (still growing good bacteria)</span></label>
+          <div id="waterReadout" class="water-readout" aria-live="polite"></div>
+          <div class="fizz-box mt-1">
+            <strong>North American Tap Water Tip:</strong> Most city water in Canada and the US contains chlorine or chloramine, and much of it leans slightly hard (pH 7.2–7.8). Always add tap-water drops (chlorine remover) to new water before it goes in a tank or misting bottle. Well water? Test it first—it can be very hard or carry iron.
+          </div>
+        </div>
+
+        <!-- TAB 3: SOIL & SUBSTRATE -->
+        <div id="tab-soil" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-soil">
+          <div class="tab-intro"><img src="images/el-soil.png" alt="" class="illus" width="96" height="96" /><p><strong>Soil:</strong> what's safe to put on the floor of a tank—and what to avoid.</p></div>
+          <div class="search-row">
+            <input type="search" id="soilSearch" placeholder="Search soil or sand (e.g., Topsoil, Pine, Calcium Sand, Clay Balls, Coco)…" aria-label="Search soil and sand" />
+          </div>
+          <div id="soilResults" class="rock-grid"></div>
+          <div class="panel cuc-box" id="cucBox">
+            <h4>Clean-Up Crew Selector</h4>
+            <p class="small-muted">Pick your tank—get the springtails and isopods that fit.</p>
+            <div class="cuc-q"><span class="lbl" id="cuc-hum">Humidity</span><div class="pill-row" data-cuc="hum" role="group" aria-labelledby="cuc-hum"></div></div>
+            <div class="cuc-q"><span class="lbl" id="cuc-size">Enclosure size</span><div class="pill-row" data-cuc="size" role="group" aria-labelledby="cuc-size"></div></div>
+            <div class="cuc-q"><span class="lbl" id="cuc-pets">Lives with</span><div class="pill-row" data-cuc="pets" role="group" aria-labelledby="cuc-pets"></div></div>
+            <div id="cucResults" class="cuc-results" aria-live="polite"></div>
+            <p class="tip-note mt-1"><strong>Protein-hungry isopods</strong> (like Dairy Cows) can nibble molting millipedes and tiny frogs. With those pets, use springtails or gentle dwarf white isopods instead.</p>
+          </div>
+          <div class="avoid-box" id="avoidSoil" data-avoid></div>
+          <div class="fizz-box">
+            <img src="images/icon-bioactive.png" alt="" class="fizz-ic" width="64" height="64" />
+            <strong>Quick Bioactive Recipes:</strong><br />
+            • <strong>Arid / Desert Mix:</strong> 70% organic fertilizer-free topsoil + 30% washed play sand.<br />
+            • <strong>Tropical Mix:</strong> 40% organic topsoil + 30% coco-fiber/bark + 20% sphagnum moss + 10% horticultural charcoal (over a LECA drainage layer).<br />
+            <button type="button" class="link-btn" data-open-tab="calc">How many litres do I need? → Desk &amp; Weight calculator</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: AIR, HEAT & LIGHT -->
+        <div id="tab-air" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-air">
+          <div class="tab-intro"><img src="images/el-air.png" alt="" class="illus" width="96" height="96" /><p><strong>Air &amp; Heat:</strong> smells, fumes, heat lamps and light bulbs that can help or harm.</p></div>
+          <div id="airResults" class="rock-grid"></div>
+          <div class="fizz-box">
+            <strong>Golden Rule for Room Air:</strong> If you can smell it strongly (perfume, plug-in air fresheners, scented candles, aerosol sprays, or overheated non-stick pans), it can irritate or harm sensitive fish, frogs, reptiles, and birds.
+          </div>
+          <div class="panel light-box" id="lightBox">
+            <div class="icon-head"><img src="images/icon-lighting.png" alt="" width="60" height="61" /><h4>Full-Spectrum Lighting Basics</h4></div>
+            <p class="small-muted">Four words on every bulb box—what they mean and who actually needs them.</p>
+            <div class="light-grid">
+              <div class="light-card"><h5>UVB</h5><p>Invisible light that lets reptiles make vitamin D3 so they can use calcium. Day-active lizards (bearded dragons, blue-tongued skinks) need it; snakes, geckos and frogs benefit from a low dose. Glass and plastic block it, and output fades while the bulb still glows—replace on the maker's schedule (often 6–12 months). <strong>Fish and plants don't need UVB.</strong></p></div>
+              <div class="light-card"><h5>UVA</h5><p>Near-UV light many reptiles, frogs and fish can see. It helps them recognize food, mates and colours—so it supports natural behaviour, but it doesn't make vitamin D3.</p></div>
+              <div class="light-card"><h5>Kelvin (K)</h5><p>The colour of the light, not its strength. 2700K looks warm yellow; <strong>5000–6500K</strong> looks like daylight and suits planted tanks and terrariums. A high Kelvin number doesn't mean more plant growth.</p></div>
+              <div class="light-card"><h5>CRI</h5><p>Colour Rendering Index, 0–100. 90+ shows true colours, so fish, frogs and plants look natural. It's about how things look to you, not about animal health.</p></div>
+            </div>
+            <ul class="clean-list light-needs">
+              <li><strong>Plants &amp; fish:</strong> a bright daylight LED (about 6500K) on a timer, 6–10 hours a day.</li>
+              <li><strong>Reptiles:</strong> UVB (as their care sheet says) + a heat source on a thermostat + a daylight lamp on a 12-hour timer.</li>
+              <li><strong>Night-active pets:</strong> darkness at night—skip coloured “night” bulbs; they disturb sleep.</li>
+            </ul>
+          </div>
+          <div class="panel allergy-mini">
+            <h4>Allergy &amp; Dust Notes</h4>
+            <ul class="clean-list">
+              <li><strong>Shellfish allergy:</strong> skip shrimp, and avoid fish flakes made from shrimp or krill—use pellets or gel food.</li>
+              <li><strong>Asthma:</strong> cricket frass (droppings) and dust can trigger symptoms. Choose a non-insect eater, or a springtail-only plant setup.</li>
+              <li><strong>Latex allergy:</strong> avoid <em>Ficus</em> plants—their milky sap is related to latex.</li>
+              <li><strong>Rock dust:</strong> never dry-sand or cut raw rock without a mask (silica dust). Choose smooth, water-worn or pre-polished stones.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 5: ROCKS & MINERALS -->
+        <div id="tab-rocks" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-rocks">
+          <div class="tab-intro"><img src="images/el-rocks.png" alt="" class="illus" width="96" height="96" /><p><strong>Rocks:</strong> which rocks and crystals are safe in water, and which leak metals or change the water.</p></div>
+          <div class="search-row">
+            <input type="search" id="rockSearch" placeholder="Search a rock or crystal (e.g., Dragon Stone, Quartz, Seiryu, Malachite)…" aria-label="Search rocks and minerals" />
+          </div>
+          <div id="rockResults" class="rock-grid"></div>
+          <div class="avoid-box" data-avoid></div>
+          <div class="fizz-box">
+            <strong>Quick Vinegar Fizz Test:</strong> Drop plain white vinegar onto a dry, scratched spot on a mystery rock.
+            If it <em>fizzes or bubbles</em>, it contains calcium carbonate and will raise aquarium pH/hardness.
+            Never boil rocks (trapped air pockets can explode)—scrub with hot tap water instead.
+          </div>
+          <div class="panel rockid-box" id="rockId">
+            <h4>Rockhounding &amp; Mineral ID Basics</h4>
+            <p class="small-muted">Found a rock on a walk? Two quick checks: the <strong>vinegar fizz</strong> test and a <strong>scratch</strong> test (fingernail ≈2.5 · copper coin ≈3.5 · steel nail ≈5.5 · glass ≈5.5—adults handle the nail). Only collect where it's allowed: never in parks or protected areas, and ask landowners first. Never dry-sand or cut raw rock without a mask—silica dust harms lungs.</p>
+            <div id="rockIdTable" class="rockid-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 6: TANK VOLUME, FILLED WEIGHT & BIOACTIVE SOIL CALCULATOR -->
+        <div id="tab-calc" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-calc">
+          <div class="tab-intro calc-intro"><img src="images/icon-weight.png" alt="" class="illus" width="110" height="110" /><div><h3>Will My Desk Hold It?</h3><p class="small-muted">Space, Weight &amp; Soil Calculator — pick your type, enter the size, and get a furniture verdict.</p></div></div>
+          <p class="calc-step">1. Pick your type first:</p>
+
+          <div class="calc-toggles">
+            <div class="pill-row" data-calc="mode" role="group" aria-label="Habitat type">
+              <button type="button" class="pill-btn active" data-value="aquarium" aria-pressed="true">Aquarium (water = very heavy)</button>
+              <button type="button" class="pill-btn" data-value="terrarium" aria-pressed="false">Terrarium (soil = lighter)</button>
+            </div>
+            <div class="pill-row" data-calc="unit" role="group" aria-label="Units">
+              <button type="button" class="pill-btn active" data-value="in" aria-pressed="true">Inches</button>
+              <button type="button" class="pill-btn" data-value="cm" aria-pressed="false">cm</button>
+            </div>
+          </div>
+
+          <p class="calc-step">2. Enter the size:</p>
+          <div class="calc-grid">
+            <div class="control-item span-all">
+              <label for="tankPreset">Common size (optional)</label>
+              <select id="tankPreset"></select>
+            </div>
+            <div class="control-item">
+              <label for="cLen">Length <span class="unit-lbl">(in)</span></label>
+              <input type="number" inputmode="decimal" id="cLen" min="1" step="0.5" />
+            </div>
+            <div class="control-item">
+              <label for="cWid">Depth <span class="unit-lbl">(in)</span></label>
+              <input type="number" inputmode="decimal" id="cWid" min="1" step="0.5" />
+            </div>
+            <div class="control-item">
+              <label for="cHei">Height <span class="unit-lbl">(in)</span></label>
+              <input type="number" inputmode="decimal" id="cHei" min="1" step="0.5" />
+            </div>
+
+            <!-- Aquarium-only -->
+            <div class="control-item aq-only">
+              <label for="cSubDepth">Sand/gravel depth <span class="unit-lbl">(in)</span></label>
+              <input type="number" inputmode="decimal" id="cSubDepth" min="0" step="0.5" />
+            </div>
+            <div class="control-item aq-only">
+              <label for="cSubType">Bottom layer</label>
+              <select id="cSubType">
+                <option value="sand">Sand</option>
+                <option value="gravel">Gravel</option>
+                <option value="soil">Aqua-soil (planted)</option>
+                <option value="none">Bare bottom</option>
+              </select>
+            </div>
+
+            <!-- Terrarium-only -->
+            <div class="control-item te-only hidden">
+              <label for="cClimate">Climate</label>
+              <select id="cClimate">
+                <option value="arid">Arid / Desert (70/30 mix)</option>
+                <option value="tropical">Tropical (with LECA drainage)</option>
+              </select>
+            </div>
+            <div class="control-item te-only hidden">
+              <label for="cDrain">Clay-ball drainage <span class="unit-lbl">(in)</span></label>
+              <input type="number" inputmode="decimal" id="cDrain" min="0" step="0.5" />
+            </div>
+            <div class="control-item te-only hidden">
+              <label for="cSoil">Soil depth <span class="unit-lbl">(in)</span></label>
+              <input type="number" inputmode="decimal" id="cSoil" min="0" step="0.5" />
+            </div>
+          </div>
+
+          <p class="calc-step">3. Your answer:</p>
+          <div id="calcOut" class="calc-out" aria-live="polite"></div>
+          <p class="price-disclaimer mt-1">Estimates only. Rocks, wood and thick glass add more weight—check the manufacturer's numbers for big tanks.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ========== VIEW: Hobby Dictionary ========== -->
+    <section id="view-words" class="view no-print" hidden aria-labelledby="title-words">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-words" class="view-title" tabindex="-1">Hobby Dictionary</h2>
+      </div>
+      <div class="view-body">
+        <div class="tab-intro view-intro"><img src="images/icon-dictionary.png" alt="" class="illus" width="104" height="87" /><p class="view-lead">Heard a word at the store you didn't know? Type it here for a plain-English meaning and why it matters.</p></div>
+        <div class="panel">
+          <div class="search-row">
+            <input type="search" id="wordSearch" placeholder="Search a word (e.g., cycling, UVB, substrate, molting)…" aria-label="Search the Hobby Dictionary" />
+          </div>
+          <div class="pill-row word-chips" id="wordChips" role="group" aria-label="Filter by type"></div>
+          <p id="wordCount" class="small-muted word-count" aria-live="polite"></p>
+          <div id="wordResults" class="rock-grid"></div>
+        </div>
+        <div class="panel mt-1" id="encGuide">
+          <h3>42 Enclosures &amp; “-arium” Guide</h3>
+          <p class="small-muted">Every tank style you'll hear about, in plain English.</p>
+          <div class="tip-note mt-1"><strong>Paludarium vs. Aquaterrarium vs. Riparium:</strong> a paludarium mixes land and water (often with a waterfall); an aquaterrarium is a near-even split of the two; a riparium is shoreline plants growing up out of water. Most “-ariums” are just flavours of three basics: <strong>aquarium</strong> (water), <strong>terrarium</strong> (land) and <strong>vivarium</strong> (living animals + plants).</div>
+          <div class="pill-row word-chips mt-1" id="encChips" role="group" aria-label="Filter enclosures"></div>
+          <p id="encCount" class="small-muted word-count" aria-live="polite"></p>
+          <div id="encResults" class="rock-grid"></div>
+          <h4 class="mt-1">Picture cards (coming soon)</h4>
+          <p class="small-muted">What each style is for, what it needs, and who should skip it.</p>
+          <div id="cutoutGrid" class="rock-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VIEW: Pet & Stone Passport (everything stays in this browser tab) ========== -->
+    <section id="view-passport" class="view" hidden aria-labelledby="title-passport">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-passport" class="view-title" tabindex="-1">Pet &amp; Stone Passport</h2>
+      </div>
+      <div class="view-body">
+        <div class="tab-intro view-intro no-print"><img src="images/icon-passport.png" alt="" class="illus" width="104" height="106" /><p class="view-lead">Turn your pet or favourite stone into a mini booklet: photo, specs, tips, honest cons and a sitter card. Print it or keep it as a PDF.</p></div>
+        <div class="privacy-box no-print" role="note">
+          <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
+          <p><strong>100% Private — Nothing is saved.</strong> Your photo and notes never leave your device. We don't store, upload, or keep any data. If you refresh or close this page, everything disappears—be sure to Save as PDF or Print before leaving.</p>
+        </div>
+
+        <form id="ppForm" class="panel pp-form no-print" autocomplete="off" onsubmit="return false">
+          <fieldset>
+            <legend>1. What is it?</legend>
+            <div class="pill-row" data-pp="type" role="group" aria-label="Passport type">
+              <button type="button" class="pill-btn active" data-value="pet" aria-pressed="true">Pet</button>
+              <button type="button" class="pill-btn" data-value="rock" aria-pressed="false">Rock / Mineral</button>
+            </div>
+            <div class="control-item pp-pet">
+              <label for="ppSpecies">Species</label>
+              <select id="ppSpecies"></select>
+            </div>
+            <div class="control-item pp-rock hidden">
+              <label for="ppRock">Rock or mineral</label>
+              <select id="ppRock"></select>
+              <a href="#safety" data-go="safety" data-opentab="rocks" data-focus="rockId" class="inline-link small-link">Not sure what it is? Rockhounding &amp; mineral ID basics →</a>
+            </div>
+            <div class="control-item pp-rock-custom hidden">
+              <label for="ppRockCustom">What is it called?</label>
+              <input type="text" id="ppRockCustom" maxlength="40" placeholder="e.g., Ocean Jasper" />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Add a photo (optional)</legend>
+            <label class="pp-file">
+              <input type="file" id="ppPhoto" accept="image/*" />
+              <span class="btn btn-ghost btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg> Choose a photo</span>
+              <span id="ppPhotoName" class="small-muted">No photo yet — it stays on your device.</span>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Personal details (optional)</legend>
+            <div class="pp-grid">
+              <div class="control-item">
+                <label for="ppName" id="ppNameLabel">Pet's name</label>
+                <input type="text" id="ppName" maxlength="30" placeholder="e.g., Mango" />
+              </div>
+              <div class="control-item">
+                <label for="ppDate" id="ppDateLabel">Gotcha Day</label>
+                <input type="date" id="ppDate" />
+              </div>
+              <div class="control-item pp-notefield">
+                <label for="ppNote" id="ppNoteLabel">Short note (favourite food, quirks…)</label>
+                <textarea id="ppNote" maxlength="160" rows="2" placeholder="e.g., Loves dubia roaches, hides when the vacuum runs"></textarea>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="pp-toolbar no-print">
+          <div class="pill-row" data-pp="layout" role="group" aria-label="Print layout">
+            <button type="button" class="pill-btn active" data-value="pages" aria-pressed="true">Phone PDF (4 pages in order)</button>
+            <button type="button" class="pill-btn" data-value="fold" aria-pressed="false">Print-shop booklet (fold in half)</button>
+          </div>
+          <p id="ppLayoutHint" class="small-muted"></p>
+        </div>
+
+        <div id="ppBook" class="pp-book" aria-live="polite"></div>
+        <div id="ppPrint" class="pp-print" aria-hidden="true"></div>
+
+        <div class="pp-actions no-print">
+          <button type="button" class="btn btn-green btn-ic" id="ppPrintBtn"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Save as PDF / Print Booklet</button>
+          <button type="button" class="btn btn-ghost" id="ppResetBtn">Reset / Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VIEW: Community Lab (odd tools, findings, allergies & room health) ========== -->
+    <section id="view-community-lab" class="view no-print" hidden aria-labelledby="title-community-lab">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-community-lab" class="view-title" tabindex="-1">Community Lab</h2>
+      </div>
+      <div class="view-body">
+        <div class="cl-hero">
+          <h3>Nerd out with us.<br />Share your findings &amp; odd tools.</h3>
+          <p>A community lab to swap household hacks, weird tools, and keeper research. No ads, no sponsors—just hobby done right.</p>
+        </div>
+
+        <div class="cl-cards">
+          <article class="cl-card m-apricot">
+            <img src="images/icon-odd-tools.png" alt="" width="160" height="154" />
+            <span class="m-tag tag-orange">Community hacks</span>
+            <h3>The Odd Tools Lab</h3>
+            <p>Strange household tools that work better than pet-store gear.</p>
+            <button type="button" class="btn btn-orange cl-jump" data-target="odd-tools">See &amp; Share Odd Tools →</button>
+          </article>
+          <article class="cl-card m-sage">
+            <img src="images/icon-nerd-out.png" alt="" width="160" height="151" />
+            <span class="m-tag tag-green">Your data</span>
+            <h3>Nerd Out: Send Your Findings</h3>
+            <p>Better temps or prices? Local rules? Tell us what we missed or got wrong.</p>
+            <button type="button" class="btn btn-green cl-jump" data-target="nerd-out">Send Your Data &amp; Ideas →</button>
+          </article>
+          <article class="cl-card m-mist">
+            <img src="images/icon-bio-health.png" alt="" width="160" height="145" />
+            <span class="m-tag tag-blue">Health &amp; room</span>
+            <h3>Allergies &amp; Room Bio-Health</h3>
+            <p>Allergy-friendly pet picks, calming water sounds, and healthy room air.</p>
+            <button type="button" class="btn btn-blue-solid cl-jump" data-target="bio-health">Explore Health &amp; Room →</button>
+          </article>
+        </div>
+        <p class="cl-privacy"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> No tracking. Forms open your own email app—nothing is sent until you press Send there.</p>
+
+        <!-- 1. ODD TOOLS -->
+        <section id="odd-tools" class="panel cl-section" aria-labelledby="odd-h">
+          <div class="cl-banner-head"><img src="images/icon-odd-tools.png" alt="" width="88" height="85" /><div>
+            <h3 id="odd-h">The Odd Tools Lab</h3>
+            <p class="small-muted">Household items that work better than pet-store gear. Using something strange that isn't sold in a pet shop? Share it to save fellow keepers money.</p></div></div>
+          <div id="oddCards" class="rock-grid"></div>
+          <p class="cl-tip"><strong>House rule:</strong> once a tool goes in a tank, it's a tank tool forever—never back in the kitchen or bathroom, and never washed with soap.</p>
+
+          <form id="oddForm" class="cl-form" novalidate>
+            <h4>Share your odd tool</h4>
+            <div class="pp-grid">
+              <div class="control-item"><label for="oddName">What's the tool?</label><input type="text" id="oddName" maxlength="60" required placeholder="e.g., Long-handled fork" /></div>
+              <div class="control-item"><label for="oddItem">What household item is it?</label><input type="text" id="oddItem" maxlength="60" placeholder="e.g., Extendable BBQ fork" /></div>
+              <div class="control-item pp-notefield"><label for="oddUse">How do you use it?</label><textarea id="oddUse" rows="3" maxlength="500" required placeholder="e.g., Pushes plant roots into deep sand in my 55 gal without soaking my sleeve"></textarea></div>
+              <div class="control-item"><label for="oddPet">Pet type</label>
+                <select id="oddPet"><option>Aquarium (fish / shrimp)</option><option>Reptile</option><option>Amphibian</option><option>Bugs &amp; bioactive</option><option>Rocks &amp; minerals</option><option>All of them</option></select></div>
+              <div class="control-item"><span class="lbl">Photo (optional)</span>
+                <label class="pp-file"><input type="file" id="oddPhoto" accept="image/*" /><span class="btn btn-ghost">Choose a photo</span></label>
+                <img id="oddPreview" class="odd-preview hidden" alt="Your tool photo preview" />
+              </div>
+            </div>
+            <p class="kid-note"><strong>Under 13? Ask a grown-up to send this.</strong> Please don't include your full name, age, school or address.</p>
+            <button type="submit" class="btn btn-orange">Post to Odd Tools Lab →</button>
+            <p class="small-muted mt-1">This opens your email app with your tip filled in. Attach your photo there—browsers can't attach it for you. Tips are reviewed before they're added to the community list.</p>
+          </form>
+        </section>
+
+        <!-- 2. NERD OUT / FINDINGS -->
+        <section id="nerd-out" class="panel cl-section" aria-labelledby="nerd-h">
+          <div class="cl-banner-head"><img src="images/icon-nerd-out.png" alt="" width="88" height="83" /><div>
+            <h3 id="nerd-h">Send Your Findings, Reviews &amp; Data</h3>
+            <p class="small-muted">Got better temperature or cost data, a local bylaw update, or a cheat sheet idea? Tell us what we missed or got wrong.</p></div></div>
+          <form id="nerdForm" class="cl-form" novalidate>
+            <div class="pp-grid">
+              <div class="control-item"><label for="nerdTopic">Subject / Topic</label>
+                <select id="nerdTopic"><option>Data Correction</option><option>New Cheat Sheet</option><option>Local Store Review</option><option>Local Bylaw Update</option><option>General Suggestion</option></select></div>
+              <div class="control-item"><label for="nerdContact">First name or nickname for credit (optional)</label><input type="text" id="nerdContact" maxlength="40" placeholder="Leave blank to stay anonymous" /></div>
+              <div class="control-item pp-notefield"><label for="nerdFindings">Your findings / observations</label><textarea id="nerdFindings" rows="4" maxlength="900" required placeholder="e.g., My crested geckos do better at 22°C than 24°C in winter…"></textarea></div>
+              <div class="control-item pp-notefield"><label for="nerdSource">Source / how you tested it</label><input type="text" id="nerdSource" maxlength="160" placeholder="e.g., 3 years personal keeping, breeder experience, city website" /></div>
+            </div>
+            <p class="kid-note"><strong>Under 13? Ask a grown-up to send this.</strong> Please don't include your full name, age, school or address.</p>
+            <button type="submit" class="btn btn-green btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Send My Findings to the Community →</button>
+            <p class="small-muted mt-1">Opens your email app—nothing is sent until you press Send. Store reviews: please keep them factual and kind.</p>
+          </form>
+        </section>
+
+        <!-- 3. ALLERGIES & ROOM BIO-HEALTH -->
+        <section id="bio-health" class="panel cl-section" aria-labelledby="bio-h">
+          <div class="cl-banner-head"><img src="images/icon-bio-health.png" alt="" width="88" height="80" /><div>
+            <h3 id="bio-h">Allergies &amp; Room Bio-Health</h3>
+            <p class="small-muted">Pick a pet nobody in the home reacts to, and set up a room that's healthy for people and pets.</p></div></div>
+          <h4>Allergy filter</h4>
+          <div class="rock-grid">
+            <div class="rock-card is-safe"><span class="rock-status status-safe">GOOD NEWS</span><h4>Grass / Hay</h4><p>Timothy hay is fed to rabbits, guinea pigs and chinchillas. None of the pets on Mini Pet Lab eat hay.</p></div>
+            <div class="rock-card is-safe"><span class="rock-status status-safe">DANDER-FREE PICKS</span><h4>Dander / Fur</h4><p>Fish, shrimp, reptiles, frogs and isopods have no fur or dander—a common reason allergy-prone families choose them.</p></div>
+            <div class="rock-card is-caution"><span class="rock-status status-caution">WATCH OUT</span><h4>Live feeder insects</h4><p>Cricket and roach bodies and dust can trigger allergies and asthma in some people. Pick a pellet- or powder-eating pet, or wear gloves and keep feeder bins in a garage.</p></div>
+            <div class="rock-card is-caution"><span class="rock-status status-caution">WATCH OUT</span><h4>Dust</h4><p>Dry coco fiber, peat and calcium sand can be dusty. Lightly dampen substrate before pouring, or use paper towel for dry tanks.</p></div>
+          </div>
+          <button type="button" class="link-btn" data-go="quiz">Use the allergy filter in the Match Quiz →</button>
+
+          <h4 class="mt-1">Room bio-health</h4>
+          <div class="rock-grid">
+            <div class="rock-card"><h4>Water white noise</h4><p>A gently trickling filter makes a steady, soft background sound. Many people find it calming, and it can mask sudden noises at night. If it's too loud, lower the flow or the water level.</p></div>
+            <div class="rock-card"><h4>40–60% room humidity</h4><p>A range often recommended for comfortable breathing and fewer dry-air problems indoors. Tanks keep their own humidity inside—tropical setups run higher, desert ones lower. Clean humidifiers often so they don't grow mold.</p></div>
+            <div class="rock-card"><h4>The Environmental Mirror</h4><p>When your moss or tank needs water, fresh air and light, it's a gentle reminder for you too: drink some water, open a window, and step away from your screen.</p></div>
+            <div class="rock-card"><h4>Geosmin: the smell of rain</h4><p>That earthy smell of damp soil after rain comes from geosmin, made by soil microbes. People notice it in tiny amounts, and many find it calming—a bioactive tank or moss jar brings a little of it indoors.</p></div>
+            <div class="rock-card"><h4>Slow biological time</h4><p>Watching a shrimp graze or moss slowly grow runs on nature's pace, not a screen's. A few quiet minutes of watching living things is a simple break from screen fatigue.</p></div>
+            <div class="rock-card"><h4>Beyond the 5 senses</h4><p>We notice the world through more than sight, sound, smell, taste and touch. Scientists also describe <em>exteroception</em> (sensing what's around us, like temperature and light) and <em>interoception</em> (noticing what's inside us, like thirst or a slower breath). A living corner gives many of these gentle cues at once—moving water, damp-soil smell, cool glass—which is one reason it can feel more restful than a flat screen.</p></div>
+            <div class="rock-card"><h4>Soft fascination</h4><p>Researchers use this name for gentle, effortless attention—like watching leaves move or a shrimp graze. It doesn't demand focus the way a screen does, so a tired brain gets a quiet rest.</p></div>
+            <div class="rock-card"><h4>The “Ew to Awe” pipeline</h4><p>Disgust → curiosity → fascination → calm. Many kids start with “ew, bugs!” and, after a few weeks of watching isopods or a jumping spider, end up proudly showing friends.</p></div>
+            <div class="rock-card"><h4>Air quality monitors</h4><p>A simple CO₂ and PM2.5 (fine dust) monitor shows when a room gets stuffy or dusty—a cue to open a window or run an air purifier. Good for you, and for reptiles, birds and other pets with sensitive lungs.</p></div>
+          </div>
+          <p class="small-muted mt-1">General wellness info, not medical advice. Talk to a doctor or allergist about allergies or asthma.</p>
+        </section>
+      <details id="moltBox" class="panel think-twice">
+        <summary><strong>Dead or Just Molting?</strong> <span class="small-muted">read this before you panic (or toss anything)</span></summary>
+        <div id="moltList" class="think-list"></div>
+      </details>
+      </div>
+    </section>
+    <!-- ========== VIEW: Local &amp; Used — Rules &amp; Gear ========== -->
+    <section id="view-local" class="view no-print" hidden aria-labelledby="title-local">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-local" class="view-title" tabindex="-1">Local &amp; Used — Rules &amp; Gear</h2>
+      </div>
+      <div class="view-body">
+        <p class="view-lead">Neutral links with zero sponsors. Check your local pet rules, find real shops and vets, and save money safely on used gear.</p>
+
+      <!-- Check my city's rules (works anywhere in Canada & the US) -->
+      <div class="panel rules-panel">
+        <h3>Check My City's Pet Rules</h3>
+        <p class="small-muted">Some cities, provinces and states restrict snakes, certain lizards, amphibians, or spiders. Check before you buy—and check your lease or condo rules too.</p>
+        <p class="law-tip">How to check safely: search <strong>“[Your City] animal control bylaw exotic pets”</strong> plus your <strong><span class="region-ca">provincial</span><span class="region-us">state</span> wildlife agency</strong>. Laws change, so we link you to the source instead of keeping a legal table.</p>
+        <form id="cityForm" class="city-form" autocomplete="on">
+          <label for="cityInput" class="sr-only">Your city and province or state</label>
+          <input id="cityInput" name="city" type="text" inputmode="text" placeholder="Your city, e.g. Barrie ON or Austin TX" required />
+          <div class="city-actions">
+            <button type="submit" class="btn btn-green">Search City Bylaws ↗</button>
+            <button type="button" id="permitBtn" class="btn btn-ghost"><span class="region-ca">Provincial</span><span class="region-us">State</span> Wildlife Agency ↗</button>
+          </div>
+        </form>
+        <div class="region-ca">
+          <p class="small-muted mt-1">Ontario examples:</p>
+          <div class="link-stack link-row">
+            <a class="ext-link" href="https://www.ontario.ca/page/collect-breed-buy-or-sell-live-reptile-or-amphibian" target="_blank" rel="noopener">Ontario Provincial Rules ↗</a>
+            <a class="ext-link" href="https://www.barrie.ca/government/policies-laws/laws-listing/animal-control-law" target="_blank" rel="noopener">Barrie Bylaw ↗</a>
+            <a class="ext-link" href="https://www.springwater.ca/living-here/animal-services/" target="_blank" rel="noopener">Springwater ↗</a>
+            <a class="ext-link" href="https://reptileexpo.ca/bylaws" target="_blank" rel="noopener">More Canadian Cities ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Find real places near you -->
+      <div class="panel rules-panel">
+        <h3>Find Help Near You</h3>
+        <div class="link-stack link-row">
+          <a class="ext-link" href="https://www.google.com/maps/search/aquarium+and+reptile+store+near+me" target="_blank" rel="noopener">Find Local Aquarium &amp; Reptile Shops Near Me ↗</a>
+          <a class="ext-link" href="https://www.google.com/maps/search/exotic+animal+vet+near+me" target="_blank" rel="noopener">Find an Exotic-Pet Vet Near Me ↗</a>
+          <a class="ext-link" href="https://www.google.com/search?q=aquarium+OR+reptile+society+club+near+me" target="_blank" rel="noopener">Find a Local Aquarium or Reptile Club ↗</a>
+        </div>
+        <div class="vet-tip"><img src="images/icon-vet.png" alt="" width="56" height="57" /><p><strong>Find an exotic-pet vet before you need one.</strong> Many regular dog-and-cat vets don't treat reptiles, frogs or fish.</p></div>
+        <p class="small-muted mt-1">External sites. Not endorsed—no payment received.</p>
+      </div>
+
+      <div class="panel rules-panel release-panel">
+        <div class="icon-head"><img src="images/icon-rehome.png" alt="" width="52" height="65" /><h3>Never Release Pets or Plants</h3></div>
+        <p>Never release unwanted fish, snails, turtles, frogs, reptiles or aquarium plants into local lakes, ponds or creeks—they can spread disease and take over wild habitats. Rehome them, or ask a local shop or reptile club for help.</p>
+      </div>
+
+      <!-- Green-Light breeder checklist -->
+      <div class="panel rules-panel greenlight" id="greenLight">
+        <h3><span class="gl-dot" aria-hidden="true"></span> Green-Light Checklist: 3 Questions Before You Buy</h3>
+        <ol class="gl-list">
+          <li><strong>“Can I see a 10-meal feeding streak?”</strong> Ten meals in a row—frozen/thawed or pellets—eaten on its own, with no refusals or regurgitation. Ask for the log (print ours below).</li>
+          <li><strong>“How does it act day to day?”</strong> A steady baseline: alert, calm when handled (or calm in its tank), no constant hiding or frantic escape attempts.</li>
+          <li><strong>“Show me the last sheds or water history.”</strong> Reptiles: one-piece sheds with no stuck rings or eye caps. Fish &amp; shrimp: the tank's recent water tests and no recent deaths.</li>
+        </ol>
+        <details class="think-twice mt-1">
+          <summary><strong>Why skip the tiny baby?</strong> <span class="small-muted">the best age to buy</span></summary>
+          <div class="think-list">
+            <div class="think-item"><h4>Snakes: 8–18 months beats a neonate</h4><p>Newly hatched snakes are flighty, eat small meals and can stop eating after a move. An established 8–18-month-old has a feeding record, a steadier temper and a much easier first month in your home.</p></div>
+            <div class="think-item"><h4>Hognoses: 4+ months on unscented frozen/thawed</h4><p>Many baby hognoses only eat scented or live food at first. Ask for one that has eaten plain, unscented frozen/thawed mice for 4+ months, so you're not stuck scenting every meal.</p></div>
+            <div class="think-item"><h4>Fish: sub-adults over fry</h4><p>Tiny fry are fragile and stress easily in a new tank. Young adults (sub-adults) handle the move, the new water and tankmates far better—and you can see their real colour and health.</p></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Emergency numbers (CA/US aware, printable fridge card) -->
+      <div class="panel rules-panel">
+        <div class="icon-head"><img src="images/icon-emergency.png" alt="" width="60" height="63" /><h3>Emergency Numbers</h3></div>
+        <div id="emergencyCard" class="em-card">
+          <p class="em-head"><strong>Emergency Numbers</strong><span>minipetlab.com</span></p>
+          <ul class="em-list">
+            <li class="em-911"><strong>Emergency (people or fire):</strong> Call 911</li>
+            <li class="region-ca"><strong>Poison Control (people):</strong> 1-844-POISON-X · <a href="tel:18447647669">1-844-764-7669</a> <span class="em-note">(Québec: <a href="tel:18004635060">1-800-463-5060</a>)</span></li>
+            <li class="region-us"><strong>Poison Control (people):</strong> <a href="tel:18002221222">1-800-222-1222</a></li>
+            <li><strong>ASPCA Animal Poison Control (24/7):</strong> <a href="tel:18884264435">(888) 426-4435</a> <span class="em-note">A consultation fee may apply. Mainly for household pets—for reptiles, frogs and fish, call an exotic vet first.</span></li>
+            <li><strong>Find a reptile &amp; amphibian vet:</strong> <a href="https://arav.org/find-a-vet/" target="_blank" rel="noopener" class="ext-inline">arav.org/find-a-vet</a> <span class="em-note">(Association of Reptile and Amphibian Veterinarians)</span></li>
+            <li class="region-ca"><strong>Report invasive species:</strong> Ontario Invading Species Hotline <a href="tel:18005637711">1-800-563-7711</a> <span class="em-note">(Ontario example—elsewhere, call your provincial wildlife agency)</span></li>
+            <li class="region-us"><strong>Report invasive species:</strong> your state wildlife or natural resources agency</li>
+            <li class="em-gobag"><strong>Winter outage go-bag:</strong> <span id="goBagEm" class="gobag-inline"></span></li>
+            <li class="em-fill"><strong>My exotic vet:</strong> <span class="fill-line"></span></li>
+            <li class="em-fill"><strong>Power outage line (hydro / electric utility):</strong> <span class="fill-line"></span></li>
+            <li class="em-fill"><strong>Emergency contact:</strong> <span class="fill-line"></span></li>
+          </ul>
+          <p class="em-foot">Educational info only—not medical or veterinary advice. Numbers checked Dec 2026.</p>
+        </div>
+        <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic solo-print" data-print="emergencyCard"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print Fridge Card</button></div>
+      </div>
+
+      <!-- Winter breaker-box sheet -->
+      <details id="breakerBox" class="panel think-twice">
+        <summary><strong>Winter Blackout: Breaker-Box Sheet</strong> <span class="small-muted">one page for every tank in the house—tape it where you'll find it in the dark</span></summary>
+        <div id="breakerSheet" class="breaker-sheet"></div>
+        <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic solo-print" data-print="breakerSheet"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print Breaker-Box Sheet</button></div>
+      </details>
+
+      <!-- Troubleshooting cheat sheets -->
+      <details id="cheatBox" class="panel think-twice">
+        <summary><strong>Troubleshooting Cheat Sheets</strong> <span class="small-muted">symptom → likely cause → first safe fix → when to call a vet</span></summary>
+        <div class="pill-row forms-pick" role="group" aria-label="Choose a cheat sheet" id="cheatPick"></div>
+        <div id="cheatSheet" class="cheat-sheet"></div>
+        <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic solo-print" data-print="cheatSheet"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print This Cheat Sheet</button></div>
+      </details>
+
+      <!-- Printables & Forms -->
+      <details id="formsBox" class="panel think-twice forms-box">
+        <summary><img src="images/icon-contracts.png" alt="" class="sum-ic" width="56" height="56" /><strong>Printables &amp; Forms</strong> <span class="small-muted">10 free one-page templates: bill of sale, leak-test slip, landlord letter, water log and more</span></summary>
+        <div class="forms-body">
+          <div class="pill-row forms-pick" role="group" aria-label="Choose a form" id="formPick"></div>
+          <div id="formPreview" class="form-preview"></div>
+          <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic" id="printFormBtn"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print This Form</button></div>
+        </div>
+      </details>
+
+      <div class="find-grid">
+        <div class="panel">
+          <h3>Save on Gear &amp; Decor</h3>
+          <p class="small-muted">Search locally for used glass tanks or handmade natural hides:</p>
+          <div class="link-stack">
+            <a class="ext-link" href="https://www.facebook.com/marketplace/search/?query=aquarium%20tank%20terrarium" target="_blank" rel="noopener">Facebook Marketplace (Used Tanks &amp; Gear) ↗</a>
+            <a class="ext-link region-ca" href="https://www.kijiji.ca/b-canada/aquarium-terrarium/k0l0" target="_blank" rel="noopener">Kijiji Canada (Used Setups &amp; Local Rehomes) ↗</a>
+            <a class="ext-link region-ca" href="https://www.etsy.com/ca/search?q=terrarium+ceramic+hide+aquarium+driftwood" target="_blank" rel="noopener">Etsy Canada (Handmade Hides &amp; Natural Decor) ↗</a>
+            <a class="ext-link region-us" href="https://www.craigslist.org/" target="_blank" rel="noopener">Craigslist (Used Tanks &amp; Gear) ↗</a>
+            <a class="ext-link region-us" href="https://offerup.com/search?q=aquarium%20terrarium" target="_blank" rel="noopener">OfferUp (Used Setups) ↗</a>
+            <a class="ext-link region-us" href="https://www.etsy.com/search?q=terrarium+ceramic+hide+aquarium+driftwood" target="_blank" rel="noopener">Etsy US (Handmade Hides &amp; Natural Decor) ↗</a>
+            <a class="ext-link" href="https://www.morphmarket.com/" target="_blank" rel="noopener">MorphMarket (Reptile Breeder Marketplace) ↗</a>
+          </div>
+          <p class="small-muted mt-1">Buying from a breeder? Ask for captive-bred animals, feeding records, and photos of the parents.</p>
+          <p class="small-muted">External sites. Not endorsed—no payment received.</p>
+        </div>
+
+        <div class="panel">
+          <div class="icon-head"><img src="images/icon-quarantine.png" alt="" width="60" height="57" /><h3>Secondhand Safety Checklist</h3></div>
+          <ul class="clean-list">
+            <li><strong>Used Aquariums:</strong> Do a 24-hour water leak test (outside or in a tub) and check silicone edges. Never clean with dish soap.</li>
+            <li><strong>Used Reptile Enclosures:</strong> Deep-clean before use and always buy a <strong>brand-new UVB bulb</strong> (old bulbs glow after UV dies).</li>
+            <li><strong>Crossing the border:</strong> live soil, moss, plants and invertebrates usually can't cross between Canada and the US without CFIA (Canada) or USDA (US) permits—buy locally. Ordering in winter? Ask sellers to ship with an insulated liner and heat pack, and skip deep cold snaps.</li>
+            <li><strong>Private Rehomes:</strong> Never send deposits (e-transfer, Zelle, Venmo) to strangers. Quarantine new pets 30–90 days away from current animals.</li>
+          </ul>
+        </div>
+      </div>
+
+      </div>
+    </section>
+
+    <!-- ========== ABOUT (opened from the footer) ========== -->
+    <section id="view-about" class="view no-print" hidden aria-labelledby="title-about">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-about" class="view-title" tabindex="-1">About Mini Pet Lab</h2>
+      </div>
+      <div class="view-body">
+      <div class="pledge-box about-box">
+        <p class="about-head"><strong>Hobby done right.</strong> A passionate keeper’s research journal · Free, organized data for universal care.</p>
+        <p>Every care guide, checklist and calculator here is free to use, with no ads, sponsors, logins or tracking. It's general guidance, not vet advice, so always check with an exotic-pet vet for health questions.</p>
+        <p class="ethos-note mt-1"><strong>Our materials ethos:</strong> We prioritize natural, lasting materials—glass, stone, ceramic, real wood, and live plants—and avoid unnecessary plastics wherever possible.</p>
+        <p class="mt-1">Built in Ontario, Canada · Made for North America.</p>
+        <p>Questions, corrections or ideas: <a class="mail-link" href="#community-lab">email us</a></p>
+      </div>
+
+      <div class="panel mt-1">
+        <h3>Check our work</h3>
+        <p class="small-muted">Trusted references for double-checking health and safety info (last reviewed Dec 2026):</p>
+        <ul class="ref-list">
+          <li><a href="https://www.canada.ca/en/public-health/services/food-safety/fact-sheet/salmonella-reptiles.html" target="_blank" rel="noopener">Public Health Agency of Canada — Salmonella and Reptiles ↗</a></li>
+          <li><a href="https://www.cdc.gov/healthy-pets/about/reptiles-and-amphibians.html" target="_blank" rel="noopener">CDC — Reptiles and Amphibians ↗</a></li>
+          <li><a href="https://www.cdc.gov/healthy-pets/risk-factors/index.html" target="_blank" rel="noopener">CDC — People at Higher Risk from Animal Germs ↗</a></li>
+          <li><a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener">ASPCA — Toxic and Non-Toxic Plants ↗</a></li>
+          <li><a href="https://www.ontario.ca/page/collect-breed-buy-or-sell-live-reptile-or-amphibian" target="_blank" rel="noopener">Government of Ontario — Reptile &amp; Amphibian Rules ↗</a></li>
+        </ul>
+        <p class="small-muted">Spot a mistake? <a href="#community-lab" data-go="community-lab" class="inline-link">Tell us in the Community Lab →</a></p>
+      </div>
+
+      <div class="pledge-box mt-1">
+        <strong>Local Store Owners &amp; Breeders</strong><br />
+        Run a shop or breed responsibly? You're welcome to pull up MiniPetLab in your aisles and print the store lists for customers—free, no permission needed.
+        <p class="indie-note">100% independent — no paid listings, no logos, no sponsors.</p>
+      </div>
+
+      <div class="pledge-box mt-1 teach-box">
+        <strong>Teachers, not doctors.</strong>
+        <p>Mini Pet Lab is purely educational. We make no medical or veterinary claims—for any health worry, call an exotic-pet vet (for pets) or a doctor (for people). The small pets here are not Service Animals, and we never suggest them as Emotional Support Animals (ESAs): those decisions belong to medical professionals and the law, not a pet website.</p>
+      </div>
+
+      <details id="galleryBox" class="panel think-twice mt-1">
+        <summary><strong>Infographics &amp; Series Gallery</strong> <span class="small-muted">13 topic boards, plus the matching tools on this site</span></summary>
+        <label class="control-item mt-1"><span class="lbl">Series</span><select id="gallerySelect"></select></label>
+        <p id="galleryLink" class="mt-1"></p>
+        <div id="galleryHeroes" class="gallery-strip"></div>
+        <div id="galleryStarters" class="gallery-starters"></div>
+        <p id="socialLinks" class="small-muted"></p>
+        <p class="small-muted">Links only: no Pinterest scripts, cookies or trackers load on this site.</p>
+      </details>
+
+      <div class="panel mt-1">
+        <h3>Trusted Books &amp; Free Resources</h3>
+        <p class="small-muted">Zero affiliate links—borrow books from your library. We have no ties to any of these.</p>
+        <ul class="book-list">
+          <li><span class="bk-cat">Planted aquariums</span><strong><em>Ecology of the Planted Aquarium</em></strong> by Diana Walstad — the science behind natural, low-tech “dirted” tanks.</li>
+          <li><span class="bk-cat">Fish &amp; inverts</span><strong>Seriously Fish</strong> (free species database, <a href="https://www.seriouslyfish.com/" target="_blank" rel="noopener">seriouslyfish.com ↗</a>) &amp; <strong>Aquarium Science</strong> (free water-chemistry guides, <a href="https://aquariumscience.org/" target="_blank" rel="noopener">aquariumscience.org ↗</a>).</li>
+          <li><span class="bk-cat">Reptiles &amp; amphibians</span><strong>ReptiFiles</strong> (free evidence-based care guides, <a href="https://reptifiles.com/" target="_blank" rel="noopener">reptifiles.com ↗</a>) &amp; <strong>Advancing Herpetological Husbandry</strong> (keeper community focused on naturalistic lighting and enrichment).</li>
+          <li><span class="bk-cat">Terrariums &amp; moss</span><strong><em>Gathering Moss</em></strong> by Robin Wall Kimmerer &amp; <strong><em>Terrarium: 33 Glass Gardens to Make Your Own</em></strong> by Anna Bauer and Noam Levy.</li>
+          <li><span class="bk-cat">Rocks &amp; minerals</span><strong><em>National Audubon Society Field Guide to Rocks and Minerals</em></strong>.</li>
+        </ul>
+      </div>
+
+      <div class="panel mt-1">
+        <h3>Keeping With Low Energy or a Disability?</h3>
+        <p class="small-muted">Desk-height setups, sealed jars and marimo moss balls make the hobby easier for everyone. <a href="#quiz" data-go="quiz" data-focus="lowEnergy" class="inline-link">See Low-Energy &amp; Accessible Care →</a></p>
+        <p class="small-muted">Having a rough week? <a href="#plan" data-go="plan" data-focus="bareMin" class="inline-link">Bare-Minimum Mode (sick, swamped or low-energy) →</a></p>
+      </div>
+
+      <!-- E1: printable pet-store poster -->
+      <div class="panel mt-1">
+        <h3>Free Poster: “Scan Before You Buy”</h3>
+        <p class="small-muted">For pet stores, libraries, classrooms and clubs. Prints on one letter page—no permission needed.</p>
+        <div id="posterSheet" class="poster-sheet">
+          <div class="poster-top"><img src="images/fav_logo.png" alt="" width="56" height="56" /><span>minipetlab.com</span></div>
+          <h2 class="poster-title">Scan Before You Buy</h2>
+          <p class="poster-sub">Free help for your next small pet—in 2 minutes.</p>
+          <img src="images/qr-minipetlab.svg" alt="QR code that opens minipetlab.com" class="poster-qr" width="260" height="260" />
+          <ul class="poster-list">
+            <li>✓ Find the right pet for your home</li>
+            <li>✓ Get the Trip 1 / Trip 2 store list</li>
+            <li>✓ Check plants, rocks, water &amp; desk weight</li>
+          </ul>
+          <p class="poster-foot">100% free · No ads · No login · Not vet advice</p>
+        </div>
+        <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic solo-print" data-print="posterSheet"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print Poster</button></div>
+      </div>
+
+      <!-- F2: classroom pet quick guide -->
+      <div class="panel mt-1">
+        <div id="classCard" class="class-card">
+          <h3>Classroom Pet Quick Guide</h3>
+          <p class="small-muted class-sub">One page for teachers. General guidance—check your school board's animal policy first.</p>
+          <div class="class-grid">
+            <div><h4>Best first picks</h4><p>Fish (White Clouds, a Betta), snails or an isopod bin: quiet, no fur, low cost. Reptiles and amphibians aren't recommended in classrooms with children under 5.</p></div>
+            <div><h4>Weekends</h4><p>Healthy fish, snails and isopods are fine for a normal weekend—don't overfeed on Friday. Check the heater and lid before leaving.</p></div>
+            <div><h4>School breaks</h4><p>Never leave a pet alone for long breaks. Send it home with one trusted family, plus the store list and a printed sitter card.</p></div>
+            <div><h4>Allergies</h4><p>Our pets have no fur or dander, but live feeder insects and dusty substrate can trigger asthma. Ask families first; choose pellet-eaters.</p></div>
+            <div><h4>Hygiene (CDC)</h4><p>Wash hands with soap after touching the pet, tank, water or supplies. No food or drinks near the habitat. Clean tanks away from sinks used for food.</p></div>
+            <div><h4>Never release</h4><p>At the end of the year, rehome through a family, shop or club. Releasing classroom pets outdoors harms local wildlife and is illegal in many places.</p></div>
+          </div>
+          <p class="class-foot">minipetlab.com · Care facts last checked Dec 2026</p>
+        </div>
+        <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic solo-print" data-print="classCard"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print Classroom Guide</button></div>
+      </div>
+
+      <div class="panel mt-1">
+        <h3>Privacy</h3>
+        <p class="small-muted">No cookies, no accounts, no tracking. Your settings (region, Calm Mode, accessibility) stay on your device. The Passport never saves anything. Translate and map links open Google in a new tab.</p>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick definition sheet (opens when a dotted word in a store list is tapped) -->
+  <div id="termPop" class="term-pop no-print" role="dialog" aria-modal="false" aria-labelledby="termPopTitle" hidden>
+    <button type="button" class="term-close" aria-label="Close definition">×</button>
+    <span class="rock-status word-tag" id="termPopCat"></span>
+    <h4 id="termPopTitle"></h4>
+    <p id="termPopMeans"></p>
+    <p class="why"><strong>Why it matters:</strong> <span id="termPopWhy"></span></p>
+    <a href="#words" data-go="words" class="term-more">Open the Hobby Dictionary →</a>
+  </div>
+  <div id="readGuide" class="read-guide no-print" aria-hidden="true" hidden></div>
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <button id="toTop" class="to-top no-print" type="button" aria-label="Back to top" hidden>
+    <svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p class="foot-left"><img src="images/fav_logo.png" alt="" width="22" height="22" /> <strong>minipetlab.com</strong><span class="fsep"> · </span><span class="nw">Hobby done right</span><span> · </span><span class="nw">Free North American keeper research</span></p>
+      <p class="foot-right"><span class="nw">100% Free · No Ads</span> · <span class="nw">General guidance, not vet advice</span> · <a href="#about" data-go="about" class="foot-about">About</a> · <a class="mail-link foot-mail" href="#community-lab">Contact</a></p>
+    </div>
+  </footer>
+
+  <div id="soloPrint" class="solo-print-area" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
