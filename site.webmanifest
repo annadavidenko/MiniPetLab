@@ -1,14 +1,14 @@
 {
   "name": "Mini Pet Lab",
   "short_name": "Mini Pet Lab",
-  "description": "Free, ad-free pet & habitat matcher, store slips and safety checks for Ontario families.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
+  "description": "Free, ad-free care guides, quizzes and 1-page printables for small pets and living ecosystems.",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
   "theme_color": "#F9FAF7",
   "background_color": "#F9FAF7",
-  "icons": [
-    { "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
-  ]
+  "display": "standalone"
 }

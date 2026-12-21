@@ -1410,8 +1410,8 @@ function renderPassport() {
   const date = ppDateText();
   const photo = pp.photoUrl
     ? `<img src="${pp.photoUrl}" alt="Photo of ${escapeHtml(name || "your pet")}" />`
-    : `<div class="pp-nophoto"><img src="images/fav_logo.png" alt="" /><span>Add a photo</span></div>`;
-  const brand = `<div class="pp-brand"><img src="images/fav_logo.png" alt="" /> MINI PET LAB · ${isPet ? "PET" : "STONE"} PASSPORT</div>`;
+    : `<div class="pp-nophoto"><img src="images/logo-print.png" alt="" /><span>Add a photo</span></div>`;
+  const brand = `<div class="pp-brand"><img src="images/logo-print.png" alt="" /> MINI PET LAB · ${isPet ? "PET" : "STONE"} PASSPORT</div>`;
   const foot = (n) => `<div class="pp-foot"><span>minipetlab.com · General guidance, not vet advice</span><b>${n}</b></div>`;
   let cover, specs, tips, back;
 

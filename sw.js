@@ -1,12 +1,12 @@
 // Mini Pet Lab offline helper: saves the site on the phone after the first visit,
 // so it still opens in pet-store "dead zones" with no signal.
 // Bump VERSION whenever you upload new files so phones pick up the update.
-const VERSION = "mpl-2026-12-20-v7";
+const VERSION = "mpl-2026-12-20-v9";
 const FILES = [
   "./", "index.html", "style.css", "data.js", "app.js", "site.webmanifest", "favicon.ico",
   "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png",
   "android-chrome-192x192.png", "android-chrome-512x512.png",
-  "images/icon-avoid.png", "images/icon-sourcing.png", "images/icon-contracts.png", "images/icon-emergency.png", "images/icon-lighting.png", "images/icon-forager-jar.png", "images/qr-minipetlab.svg", "images/fav_logo.png", "images/1_logo.png", "images/card-choose.png", "images/icon-twotrips.png",
+  "images/icon-avoid.png", "images/icon-sourcing.png", "images/icon-contracts.png", "images/icon-emergency.png", "images/icon-lighting.png", "images/icon-forager-jar.png", "images/qr-minipetlab.svg", "images/logo-mark.png", "images/logo-print.png", "images/card-choose.png", "images/icon-twotrips.png",
   "images/icon-safety.png", "images/icon-local.png", "images/icon-weight.png",
   "images/el-water.png", "images/el-plants.png", "images/el-soil.png", "images/el-air.png", "images/el-rocks.png",
   "images/icon-dictionary.png", "images/icon-passport.png", "images/icon-hygiene.png", "images/icon-driploop.png",
