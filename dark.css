@@ -127,3 +127,4 @@ html.theme-dark .cutout-ph { border: 2px dashed #2E3B34; }
   /* Region switch: selected side gets a ring too, not just a colour change */
   html.theme-dark .region-toggle button[aria-pressed="true"] { box-shadow: 0 0 0 2px #121614, 0 0 0 3px var(--pine); }
 }
+@media screen { html.theme-dark .brand-name .bn-b { color: var(--brand-green); } }

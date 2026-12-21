@@ -1759,3 +1759,6 @@ html.theme-dark .logo-on-dark { display: inline-block; }
 .hero-sub strong { color: var(--pine); }
 .hw-ic-lg { width: 40px; height: 40px; vertical-align: -13px; }
 .cl-banner img.cl-bug { width: 64px; height: 64px; }
+/* One brand green shared by the logo square and the word "Lab" (white magnifier 4:1 on it; text 4.6:1 on dark, 3.8:1 on light — logotype) */
+:root { --brand-green: #279150; }
+.brand-name .bn-b { color: var(--brand-green); }

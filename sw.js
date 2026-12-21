@@ -1,7 +1,7 @@
 // Mini Pet Lab offline helper: saves the site on the phone after the first visit,
 // so it still opens in pet-store "dead zones" with no signal.
 // Bump VERSION whenever you upload new files so phones pick up the update.
-const VERSION = "mpl-2026-12-20-v17";
+const VERSION = "mpl-2026-12-20-v19";
 const FILES = [
   "./", "index.html", "style.css", "dark.css", "data.js", "app.js", "site.webmanifest", "favicon.ico",
   "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png",
