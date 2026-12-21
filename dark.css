@@ -1,0 +1,129 @@
+/* ===== Dark theme (default) — screen only; printing always stays black-on-white =====
+   Contrast targets (WCAG): body text 13:1 (AAA, softer than pure white to avoid glare/halation),
+   secondary text >= 7:1, accents >= 7:1, buttons >= 9:1. Generated from style.css by tools/gen-dark. */
+@media screen {
+html.theme-dark {
+  color-scheme: dark;
+  --bg: #121614; --surface: #1A201D; --border: #34423B;
+  --text: #D3DCD6; --pine: #86CDA0; --pine-mid: #74BF90; --muted: #ADBBB3;
+  --orange: #F0A56E; --orange-dark: #A9481A; --orange-text: #F0A56E; --on-accent: #0C1A12;
+  --sage: #18271E; --apricot: #2A1E14; --mist: #15222B; --lavender: #211D2C;
+  --caution-bg: #2A2312; --caution-line: #E6A23C; --unsafe-bg: #2D1717; --unsafe-line: #FF8A8A;
+}
+html.theme-dark body { background: var(--bg); color: var(--text); }
+html.theme-dark a { color: var(--pine); }
+html.theme-dark input, html.theme-dark select, html.theme-dark textarea { background: var(--surface); color: var(--text); border-color: #4A5A52; }
+html.theme-dark ::placeholder { color: #8E9D95; opacity: 1; }
+html.theme-dark :focus-visible { outline-color: #F0C36D !important; }
+html.theme-dark .region-toggle button[aria-pressed="true"] { color: var(--on-accent); }
+html.theme-dark .back-btn:hover { color: var(--on-accent); }
+html.theme-dark .m-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .m-apricot { border-color: #2E3B34; }
+html.theme-dark .m-sage { border-color: #2E3B34; }
+html.theme-dark .m-mist { border-color: #2E3B34; }
+html.theme-dark .m-lavender { border-color: #2E3B34; }
+html.theme-dark .tag-green { color: var(--on-accent); }
+html.theme-dark .legal-note { background: #361614; color: var(--orange-text); }
+html.theme-dark .kid-note { background: #382C15; border: 1.5px solid #2E3B34; color: var(--orange-text); }
+html.theme-dark .btn-green { color: var(--on-accent); }
+html.theme-dark .word-tag { color: #C4BBDD; }
+html.theme-dark .word-tag.t-aquatic { color: #B5D2E3; }
+html.theme-dark .word-tag.t-reptile { color: var(--orange-text); }
+html.theme-dark .safety-box { background: #352914; border: 1px solid #2E3B34; }
+html.theme-dark .term-pop { box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .toast { color: var(--on-accent); box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .to-top { color: var(--on-accent); box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .pill-btn.active { color: var(--on-accent); }
+html.theme-dark .alert-box { border: 1px solid #2E3B34; }
+html.theme-dark .tab-btn.active { color: var(--on-accent); }
+html.theme-dark .status-caution { background: #3D3417; color: var(--orange-text); }
+html.theme-dark .status-unsafe { color: var(--orange-text); }
+html.theme-dark .privacy-box { color: var(--on-accent); }
+html.theme-dark .pp-panel { background: var(--surface); color: var(--pine); box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .pp-h b { color: var(--on-accent); }
+html.theme-dark .pp-safe { background: #352914; }
+html.theme-dark .pp-line { border-bottom: 1px solid #2E3B34; }
+html.theme-dark .heads-up { color: var(--orange-text); background: #382C15; }
+html.theme-dark .cmp-row > div { background: #1F2C22; }
+html.theme-dark .cmp-head > div { color: var(--on-accent); }
+html.theme-dark .think-item { background: #352414; }
+html.theme-dark .match-allergy { color: var(--orange-text); background: #3D3417; }
+html.theme-dark .cl-tip { background: #352914; }
+html.theme-dark .a11y-btn[aria-expanded="true"] { color: var(--on-accent); }
+html.theme-dark .a11y-panel { box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .switch { background: #333D37; }
+html.theme-dark .switch::after { background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .size-btns button[aria-pressed="true"] { color: var(--on-accent); }
+html.theme-dark .fridge-chart { background: var(--surface); }
+html.theme-dark .fc-vet { background: #361614; }
+html.theme-dark .fc-vet h4 { color: var(--orange-text); }
+html.theme-dark .poster-sheet { background: var(--surface); }
+html.theme-dark .class-grid > div { background: #1F2C22; }
+html.theme-dark .ethos-note { background: #222F1B; }
+html.theme-dark .avoid-box { background: #321713; }
+html.theme-dark .avoid-box h4 { color: var(--orange-text); }
+html.theme-dark .plant-note { background: #1F2C22; }
+html.theme-dark .warn-strong { color: var(--orange-text); background: #361614; }
+html.theme-dark .ask-line { background: #382C15; }
+html.theme-dark .em-card { background: var(--surface); }
+html.theme-dark .em-911 { color: var(--orange-text); }
+html.theme-dark .form-preview { background: var(--surface); }
+html.theme-dark .form-sheet { color: var(--text); }
+html.theme-dark .ff-sub { color: var(--text); }
+html.theme-dark .ff-line span, html.theme-dark .ff-lines span { color: var(--text); }
+html.theme-dark .ff-checks span { color: var(--text); }
+html.theme-dark .ff-sigs span { color: var(--text); }
+html.theme-dark .ff-foot { color: var(--text); }
+html.theme-dark .rockid-row { background: #1F2C22; }
+html.theme-dark .ladder li { background: #1F2C22; }
+html.theme-dark .light-card { background: #1F2C22; }
+html.theme-dark .book-list li { background: #1F2C22; }
+html.theme-dark .jump-input { background: var(--surface); }
+html.theme-dark .jump-list { background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+html.theme-dark .eco { background: #203119; border: 1.5px solid #2E3B34; }
+html.theme-dark .bare-min { background: var(--surface); }
+html.theme-dark .bm-mine { background: #382C15; }
+html.theme-dark .gap-check { border: 1px solid #2E3B34; background: var(--surface); }
+html.theme-dark .breaker-col { border: 1px solid #2E3B34; }
+html.theme-dark .cheat-table th, html.theme-dark .cheat-table td { border: 1px solid #2E3B34; }
+html.theme-dark .cheat-table th { background: #1E2E21; }
+html.theme-dark .cutout-ph { border: 2px dashed #2E3B34; }
+
+}
+
+@media screen { html.theme-dark .pp-index li b, html.theme-dark .price-life strong, html.theme-dark .shortcut-note, html.theme-dark .sub-h4 { color: var(--orange-text); } }
+@media screen {
+  html.theme-dark .brand-name .bn-a { color: var(--orange-text); }
+  html.theme-dark .brand-name .bn-b { color: var(--pine); }
+  html.theme-dark .brand { text-shadow: 0 1px 0 rgba(0,0,0,0.4); }
+}
+/* Calm Mode on the dark background: same calm, muted palette, but dark */
+@media screen {
+  html.theme-dark body.calm-mode {
+    --bg: #121614; --surface: #1A1E1C; --text: #CDD5D0;
+    --pine: #C3D0C8; --pine-mid: #A8B8AE; --muted: #A3ADA7;
+    --orange: #E3A47A; --orange-dark: #A9481A; --orange-text: #E3A47A; --on-accent: #101412;
+    --border: #4A524E; --sage: #1E2320; --apricot: #1E2320; --mist: #1E2320; --lavender: #1E2320;
+  }
+  html.theme-dark #galleryLink .btn[disabled] { color: var(--muted); border-color: var(--border); opacity: 1; }
+}
+/* Toggle switches: clear ON/OFF by colour AND position (not colour alone) */
+@media screen {
+  html.theme-dark .switch { background: #3A4640; box-shadow: inset 0 0 0 1px #5A6A62; }
+  html.theme-dark .switch::after { background: #C9D3CD; box-shadow: none; }
+  html.theme-dark [aria-checked="true"] > .switch { background: var(--pine); box-shadow: none; }
+  html.theme-dark [aria-checked="true"] > .switch::after { background: #0C1A12; }
+}
+/* Wave: red-team polish */
+@media screen {
+  /* Same soft backing plate behind all four home illustrations, so pale art edges read as intentional */
+  html.theme-dark .m-img { background: radial-gradient(closest-side, rgba(226,236,230,0.13), rgba(226,236,230,0.06) 62%, rgba(226,236,230,0) 100%); border-radius: 0; }
+  /* Slightly lighter supporting text where people read first (hero + footer): ~10:1 */
+  html.theme-dark .hero-sub, html.theme-dark .site-footer, html.theme-dark .site-footer p { color: #B8C4BC; }
+  html.theme-dark .hero-sub strong { color: var(--pine); }
+  /* Nerd Out banner: solid, intentional surface instead of a "placeholder" look */
+  html.theme-dark .cl-banner { background: rgba(255,255,255,0.04); border: 1px solid #3E4D45; border-left: 4px solid var(--orange-text); }
+  html.theme-dark .cl-banner:hover { background: rgba(255,255,255,0.08); }
+  /* Region switch: selected side gets a ring too, not just a colour change */
+  html.theme-dark .region-toggle button[aria-pressed="true"] { box-shadow: 0 0 0 2px #121614, 0 0 0 3px var(--pine); }
+}

@@ -83,8 +83,24 @@ function applyA11y() {
   a11yPanel.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.size) === a11y.size)));
   if (!a11y.guide) $("readGuide").hidden = true;
   store.set("mpl_a11y", JSON.stringify(a11y));
+  applyTheme();
   updateA11yBadge();
 }
+// Dark background is the default look. High contrast always wins (pure black on white) for low-vision visitors.
+function applyTheme() {
+  const wantDark = store.get("mpl_theme") !== "light";
+  const dark = wantDark && !a11y.contrast;
+  document.documentElement.classList.toggle("theme-dark", dark);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = dark ? "#121614" : "#F9FAF7";
+  const sw = a11yPanel.querySelector("[data-theme-switch]");
+  sw.setAttribute("aria-checked", String(wantDark));
+  sw.classList.toggle("is-overridden", !!a11y.contrast);
+}
+a11yPanel.querySelector("[data-theme-switch]").addEventListener("click", () => {
+  store.set("mpl_theme", store.get("mpl_theme") === "light" ? "dark" : "light");
+  if (a11y.contrast && store.get("mpl_theme") === "dark") { a11y.contrast = false; applyA11y(); } else applyTheme();
+});
 function updateA11yBadge() {
   const on = document.body.classList.contains("calm-mode") || a11y.size > 0 || A11Y_SWITCHES.some((k) => a11y[k]);
   a11yBtn.classList.toggle("is-active", on);
@@ -107,6 +123,7 @@ a11yPanel.querySelectorAll("[data-a11y]").forEach((row) => row.addEventListener(
 a11yPanel.querySelectorAll("[data-size]").forEach((b) => b.addEventListener("click", () => { a11y.size = Number(b.dataset.size); applyA11y(); }));
 a11yPanel.querySelector(".a11y-reset").addEventListener("click", () => {
   a11y = { size: 0 };
+  store.set("mpl_theme", "dark");
   applyA11y();
   applyCalmMode(false);
 });

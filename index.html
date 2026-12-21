@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-CA">
+<html lang="en-CA" class="theme-dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mini Pet Lab logo: a magnifying glass with a gold star, a green leaf and two sparkles" />
+  <meta property="og:image:alt" content="Mini Pet Lab logo: a white magnifying glass on a green rounded square" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mini Pet Lab — Find the Right Pet. Build the Perfect Home." />
   <meta name="twitter:description" content="100% free, ad-free, specs-not-brands care guides, quizzes and 1-page printables for small pets and living ecosystems." />
   <meta name="twitter:image" content="https://minipetlab.com/images/og_share.png" />
-  <meta name="twitter:image:alt" content="Mini Pet Lab logo: a magnifying glass with a gold star, a green leaf and two sparkles" />
+  <meta name="twitter:image:alt" content="Mini Pet Lab logo: a white magnifying glass on a green rounded square" />
   <!-- Structured data for search engines (plain data, not a script that runs; no tracking) -->
   <script type="application/ld+json">
   {
@@ -53,14 +53,17 @@
   }
   </script>
   <!-- Favicons -->
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#F9FAF7" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#121614" />
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dark.css" />
+  <!-- Dark background is the default; a visitor's saved "light" choice (this device only) is applied before the page paints -->
+  <script>try{if(localStorage.getItem("mpl_theme")==="light"||(JSON.parse(localStorage.getItem("mpl_a11y")||"{}").contrast))document.documentElement.classList.remove("theme-dark")}catch(e){}</script>
 </head>
 <body>
   <!-- ===== SVG ICON SPRITE (reuse with <svg class="ic"><use href="#i-name"/></svg>) ===== -->
@@ -93,8 +96,9 @@
   <header class="site-header no-print">
     <div class="container nav-inner">
       <a href="#home" class="brand" data-go="home" aria-label="Mini Pet Lab home">
-        <img src="images/logo-mark.png" alt="" class="brand-icon" width="36" height="36" />
-        <span>Mini Pet Lab</span>
+        <img src="images/logo-mark.png" alt="" class="brand-icon logo-on-light" width="36" height="36" />
+        <img src="images/logo-mark-dark.png" alt="" class="brand-icon logo-on-dark" width="36" height="36" />
+        <span class="brand-name"><span class="bn-a">Mini Pet</span> <span class="bn-b">Lab</span></span>
       </a>
       <div class="head-tools">
         <label class="lang-box" title="Translate this page">
@@ -121,9 +125,9 @@
           </select>
         </label>
         <a id="langBack" class="lang-back" href="https://minipetlab.com/" hidden>English</a>
-        <div class="region-toggle" role="group" aria-label="Country for prices and units" title="Prices &amp; units: Canada or USA">
-          <button type="button" data-region="ca" aria-pressed="true">CA</button>
-          <button type="button" data-region="us" aria-pressed="false">US</button>
+        <div class="region-toggle" role="group" aria-label="Region for prices and units">
+          <button type="button" data-region="ca" aria-pressed="true" aria-label="Region: Canada (CAD, °C)" title="Canada: prices in CAD, temperatures in °C">CA</button>
+          <button type="button" data-region="us" aria-pressed="false" aria-label="Region: United States (USD, °F)" title="United States: prices in USD, temperatures in °F">US</button>
         </div>
         <div class="a11y-wrap">
           <button id="a11yBtn" class="calm-btn a11y-btn" type="button" aria-expanded="false" aria-controls="a11yPanel" title="Accessibility: Calm Mode, text size, contrast and more">
@@ -146,8 +150,10 @@
                 <button type="button" data-size="2" aria-pressed="false" aria-label="Extra large text">A++</button>
               </span>
             </div>
+            <button type="button" class="a11y-row" role="switch" aria-checked="true" data-theme-switch>
+              <span><strong>Dark background</strong><small>Soft white text on near-black. Turn off for a light page</small></span><i class="switch" aria-hidden="true"></i></button>
             <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="contrast">
-              <span><strong>High contrast</strong><small>Black text on white, strong outlines</small></span><i class="switch" aria-hidden="true"></i></button>
+              <span><strong>High contrast</strong><small>Pure black text on white, strong outlines (turns off the dark background)</small></span><i class="switch" aria-hidden="true"></i></button>
             <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="font">
               <span><strong>Easy-read font</strong><small>Clearer letters for dyslexia and low vision</small></span><i class="switch" aria-hidden="true"></i></button>
             <button type="button" class="a11y-row" role="switch" aria-checked="false" data-a11y="spacing">
@@ -168,7 +174,7 @@
     <section id="view-home" class="view home no-print" aria-labelledby="homeTitle">
       <div class="hero">
         <h1 id="homeTitle">Small pet, big questions?<br />We did the research. Start here.</h1>
-        <p class="hero-sub">Made for kids, families, and first-time keepers. Pure facts to help you choose, set up safely, and shop smart.</p>
+        <p class="hero-sub"><strong>Specs, not brands.</strong> 100% free, ad-free care sheets for kids, families, classrooms and first-time keepers.</p>
       </div>
 
       <div class="matrix">
@@ -178,18 +184,18 @@
             <span class="m-tag tag-orange">Choose</span>
             <h2>Pick a Pet</h2>
             <p class="m-sub">(2-minute match quiz)</p>
-            <p class="m-brief">Find the right creature for your space, weekly time, and lifestyle.</p>
-            <span class="m-btn btn-orange">Start Match Quiz →</span>
+            <p class="m-brief">Match your space, weekly time and family needs to pets that truly fit—or a no-animal moss jar.</p>
+            <span class="m-btn btn-orange">Take the 2-Min Fit Check →</span>
           </div>
         </a>
         <a href="#plan" class="m-card m-sage" data-go="plan">
           <img src="images/icon-twotrips.png" alt="" class="m-img illus" width="300" height="213" />
           <div class="m-text">
-            <span class="m-tag tag-green">Setup &amp; Shop</span>
+            <span class="m-tag tag-green">Setup &amp; Specs</span>
             <h2>Plan &amp; Shop</h2>
-            <p class="m-sub">(costs, timeline &amp; store list)</p>
-            <p class="m-brief">Get setup costs, a 4-step timeline, and a printable store list.</p>
-            <span class="m-btn btn-pine">Build My Store List →</span>
+            <p class="m-sub">(costs, timeline &amp; spec list)</p>
+            <p class="m-brief">See real CAD/USD budgets, a 4-step setup timeline and a brand-free printable spec list.</p>
+            <span class="m-btn btn-pine">Open My Spec Sheet →</span>
           </div>
         </a>
         <a href="#safety" class="m-card m-mist" data-go="safety">
@@ -198,8 +204,8 @@
             <span class="m-tag tag-blue">Safety Lab</span>
             <h2>Is It Safe?</h2>
             <p class="m-sub">(water, plants, rocks &amp; desk)</p>
-            <p class="m-brief">Check toxic plants, water tests, soil mixes, and how much weight your desk can hold.</p>
-            <span class="m-btn btn-blue">Check Safety Lab →</span>
+            <p class="m-brief">Check plant toxicity, water-test ranges (pH, ammonia), safe soils and stones, and desk load limits.</p>
+            <span class="m-btn btn-blue">Run a Safety Check →</span>
           </div>
         </a>
         <a href="#local" class="m-card m-lavender" data-go="local">
@@ -208,14 +214,14 @@
             <span class="m-tag tag-lav">Rules &amp; Gear</span>
             <h2>Local &amp; Used</h2>
             <p class="m-sub">(local rules &amp; secondhand gear)</p>
-            <p class="m-brief">Check your city's pet rules, find shops and vets, and buy used gear safely.</p>
-            <span class="m-btn btn-lav">See Rules &amp; Gear →</span>
+            <p class="m-brief">Check local bylaws, find exotic vets, and inspect used gear with leak-test checklists.</p>
+            <span class="m-btn btn-lav">Check Rules &amp; Specs →</span>
           </div>
         </a>
       </div>
-      <p class="home-words"><a href="#words" data-go="words"><img src="images/icon-dictionary.png" alt="" class="hw-ic" width="28" height="24" /> New to the hobby? Look up terms in the Hobby Dictionary</a><span class="hw-sep" aria-hidden="true"> · </span><a href="#passport" data-go="passport"><img src="images/icon-passport.png" alt="" class="hw-ic" width="28" height="28" /> Make a Pet Passport</a></p>
+      <p class="home-words"><a href="#words" data-go="words"><img src="images/icon-dictionary.png" alt="" class="hw-ic" width="28" height="24" /> New to the hobby? Look up terms in the Hobby Dictionary</a><span class="hw-sep" aria-hidden="true"> · </span><a href="#passport" data-go="passport"><img src="images/icon-passport-v3.svg" alt="" class="hw-ic hw-ic-lg" width="40" height="40" /> Free Pet Passport</a></p>
       <a href="#community-lab" data-go="community-lab" class="cl-banner">
-        <img src="images/icon-odd-tools.png" alt="" width="64" height="62" />
+        <img src="images/icon-bookworm.svg" alt="" width="64" height="64" class="cl-bug" />
         <span><strong>Nerd Out &amp; Share Hacks</strong><span>Found an odd tool that works? Got data or suggestions? Start here →</span></span>
       </a>
     </section>
@@ -934,7 +940,7 @@
         <h2 id="title-passport" class="view-title" tabindex="-1">Pet &amp; Stone Passport</h2>
       </div>
       <div class="view-body">
-        <div class="tab-intro view-intro no-print"><img src="images/icon-passport.png" alt="" class="illus" width="104" height="106" /><p class="view-lead">Turn your pet or favourite stone into a mini booklet: photo, specs, tips, honest cons and a sitter card. Print it or keep it as a PDF.</p></div>
+        <div class="tab-intro view-intro no-print"><img src="images/icon-passport-v3.svg" alt="" class="illus" width="104" height="104" /><p class="view-lead">Turn your pet or favourite stone into a mini booklet: photo, specs, tips, honest cons and a sitter card. Print it or keep it as a PDF.</p></div>
         <div class="privacy-box no-print" role="note">
           <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
           <p><strong>100% Private — Nothing is saved.</strong> Your photo and notes never leave your device. We don't store, upload, or keep any data. If you refresh or close this page, everything disappears—be sure to Save as PDF or Print before leaving.</p>
@@ -1029,7 +1035,7 @@
             <button type="button" class="btn btn-orange cl-jump" data-target="odd-tools">See &amp; Share Odd Tools →</button>
           </article>
           <article class="cl-card m-sage">
-            <img src="images/icon-nerd-out.png" alt="" width="160" height="151" />
+            <img src="images/icon-bookworm.svg" alt="" width="160" height="160" />
             <span class="m-tag tag-green">Your data</span>
             <h3>Nerd Out: Send Your Findings</h3>
             <p>Better temps or prices? Local rules? Tell us what we missed or got wrong.</p>
@@ -1074,7 +1080,7 @@
 
         <!-- 2. NERD OUT / FINDINGS -->
         <section id="nerd-out" class="panel cl-section" aria-labelledby="nerd-h">
-          <div class="cl-banner-head"><img src="images/icon-nerd-out.png" alt="" width="88" height="83" /><div>
+          <div class="cl-banner-head"><img src="images/icon-bookworm.svg" alt="" width="88" height="88" /><div>
             <h3 id="nerd-h">Send Your Findings, Reviews &amp; Data</h3>
             <p class="small-muted">Got better temperature or cost data, a local bylaw update, or a cheat sheet idea? Tell us what we missed or got wrong.</p></div></div>
           <form id="nerdForm" class="cl-form" novalidate>
@@ -1402,7 +1408,7 @@
 
   <footer class="site-footer no-print">
     <div class="container footer-inner">
-      <p class="foot-left"><img src="images/logo-mark.png" alt="" width="22" height="22" /> <strong>minipetlab.com</strong><span class="fsep"> · </span><span class="nw">Hobby done right</span><span> · </span><span class="nw">Free North American keeper research</span></p>
+      <p class="foot-left"><img src="images/logo-mark.png" alt="" width="22" height="22" class="logo-on-light" /><img src="images/logo-mark-dark.png" alt="" width="22" height="22" class="logo-on-dark" /> <strong>minipetlab.com</strong><span class="fsep"> · </span><span class="nw">Hobby done right</span><span> · </span><span class="nw">Free North American keeper research</span></p>
       <p class="foot-right"><span class="nw">100% Free · No Ads</span> · <span class="nw">General guidance, not vet advice</span> · <a href="#about" data-go="about" class="foot-about">About</a> · <a class="mail-link foot-mail" href="#community-lab">Contact</a></p>
     </div>
   </footer>

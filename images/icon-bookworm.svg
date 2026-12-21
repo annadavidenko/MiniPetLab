@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Bookworm with glasses">
+  <!-- light sticker outline -->
+  <g fill="#EEF4F0" stroke="#EEF4F0" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 92C64 78 72 66 66 52S50 40 54 30" fill="none" stroke-width="31"/>
+    <circle cx="56" cy="32" r="19"/>
+    <path d="M10 82Q34 70 60 84Q86 70 110 82L110 100Q86 92 60 106Q34 92 10 100Z"/>
+    <path d="M97 14l3 8.5 8.5 3-8.5 3-3 8.5-3-8.5-8.5-3 8.5-3z"/>
+  </g>
+  <!-- worm body (dark edge, then green) -->
+  <path d="M60 92C64 78 72 66 66 52S50 40 54 30" fill="none" stroke="#0F2A1C" stroke-width="25" stroke-linecap="round"/>
+  <path d="M60 92C64 78 72 66 66 52S50 40 54 30" fill="none" stroke="#2FB36A" stroke-width="19" stroke-linecap="round"/>
+  <path d="M60 92C64 78 72 66 66 52" fill="none" stroke="#8BE0AE" stroke-width="5" stroke-linecap="round" transform="translate(-4 0)" opacity="0.8"/>
+  <path d="M55 74q8 3 16 0M57 61q7 4 15 0" fill="none" stroke="#0F2A1C" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="56" cy="32" r="19" fill="#2FB36A" stroke="#0F2A1C" stroke-width="3.5"/>
+  <!-- big round glasses -->
+  <circle cx="47" cy="31" r="8.5" fill="#F4FAFF" stroke="#F6C445" stroke-width="3.2"/>
+  <circle cx="65" cy="31" r="8.5" fill="#F4FAFF" stroke="#F6C445" stroke-width="3.2"/>
+  <path d="M55.5 31h1" stroke="#F6C445" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M38.6 29.5l-3-1.5M73.4 29.5l3-1.5" stroke="#F6C445" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48.5" cy="32.5" r="3.4" fill="#0F2A1C"/><circle cx="66.5" cy="32.5" r="3.4" fill="#0F2A1C"/>
+  <circle cx="49.6" cy="31.2" r="1.1" fill="#FFFFFF"/><circle cx="67.6" cy="31.2" r="1.1" fill="#FFFFFF"/>
+  <path d="M50 42.5q6 5 12 0" fill="none" stroke="#0F2A1C" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="42" cy="41" rx="3.6" ry="2.3" fill="#F7A08A"/><ellipse cx="70" cy="41" rx="3.6" ry="2.3" fill="#F7A08A"/>
+  <!-- open book -->
+  <path d="M10 82Q34 70 60 84Q86 70 110 82L110 100Q86 92 60 106Q34 92 10 100Z" fill="#F28C28" stroke="#0F2A1C" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M15 82Q36 72 60 86L60 100Q36 88 15 96Z" fill="#FBF3E4" stroke="#0F2A1C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M105 82Q84 72 60 86L60 100Q84 88 105 96Z" fill="#FBF3E4" stroke="#0F2A1C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M22 85q15-6 31 2M22 91q15-6 31 2M98 85q-15-6-31 2M98 91q-15-6-31 2" fill="none" stroke="#B9AE98" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- idea sparkle -->
+  <path d="M97 14l3 8.5 8.5 3-8.5 3-3 8.5-3-8.5-8.5-3 8.5-3z" fill="#F6C445" stroke="#0F2A1C" stroke-width="2" stroke-linejoin="round"/>
+</svg>

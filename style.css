@@ -1200,7 +1200,8 @@ h1 {
 .cl-banner {
   display: flex; align-items: center; gap: 0.8rem; margin: 0 auto 1.2rem; max-width: 640px;
   padding: 0.7rem 1rem; border-radius: 16px; text-decoration: none; color: var(--pine);
-  background: var(--surface); border: 1.5px dashed var(--orange-dark);
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange-dark);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
 }
 .cl-banner:hover { background: var(--apricot); }
 .cl-banner img { width: 56px; height: 56px; object-fit: contain; flex: none; }
@@ -1744,3 +1745,17 @@ body.a11y-contrast .bm-mine { background: #FFFFFF !important; border: 1.5px soli
 .gallery-hero img { height: 180px; width: auto; border-radius: 8px; }
 #galleryLink .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
 .foot-mail { color: var(--pine); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 0.55rem 0.2rem; margin: -0.55rem 0; overflow-wrap: anywhere; }
+
+/* ===== Branding: two-tone wordmark + logo per background ===== */
+.brand-name { letter-spacing: 0.01em; }
+.brand-name .bn-a { color: var(--orange-dark); }
+.brand-name .bn-b { color: var(--pine); }
+.logo-on-dark { display: none; }
+html.theme-dark .logo-on-light { display: none; }
+html.theme-dark .logo-on-dark { display: inline-block; }
+.a11y-row.is-overridden { opacity: 0.6; }
+@media print { .logo-on-dark { display: none !important; } .logo-on-light { display: inline-block !important; } }
+.region-toggle button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--pine); }
+.hero-sub strong { color: var(--pine); }
+.hw-ic-lg { width: 40px; height: 40px; vertical-align: -13px; }
+.cl-banner img.cl-bug { width: 64px; height: 64px; }
