@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="theme-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Counter Sheets — Mini Pet Lab</title>
+  <meta name="description" content="Free 1-page counter sheets for pet store staff: type an animal's name, check the red flags, ask the buyer the right questions and print a staff copy plus a customer take-home copy. Specs only, no stock, no tracking." />
+  <link rel="canonical" href="https://minipetlab.com/staff/" />
+  <meta name="theme-color" content="#121614" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../dark.css" />
+  <link rel="stylesheet" href="staff.css" />
+  <script>try{if(localStorage.getItem("mpl_theme")==="light"||(JSON.parse(localStorage.getItem("mpl_a11y")||"{}").contrast))document.documentElement.classList.remove("theme-dark")}catch(e){}</script>
+</head>
+<body class="staff-page">
+  <a class="skip-link" href="#q">Skip to search</a>
+  <header class="staff-top no-print">
+    <a class="brand" href="../">
+      <img src="../images/logo-mark.png" alt="" class="brand-icon logo-on-light" width="36" height="36" />
+      <img src="../images/logo-mark-dark.png" alt="" class="brand-icon logo-on-dark" width="36" height="36" />
+      <span class="brand-name"><span class="bn-a">Mini Pet</span> <span class="bn-b">Lab</span></span>
+    </a>
+    <span class="staff-badge">Staff Counter Sheets</span>
+    <button type="button" class="staff-theme" id="themeBtn" aria-pressed="true">Dark</button>
+  </header>
+
+  <main id="main">
+    <section class="finder no-print" aria-labelledby="finderTitle">
+      <h1 id="finderTitle">Look up an animal</h1>
+      <p class="finder-sub">Type any name customers or labels use. Common names, nicknames and Latin names all work.</p>
+      <div class="search-wrap">
+        <label for="q" class="sr-only">Animal name</label>
+        <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. betta, leo, ghost shrimp, dwarf frog" aria-describedby="searchHint" aria-controls="results" />
+        <p id="searchHint" class="sr-only">Results appear below as you type. Press Enter to open the first match.</p>
+      </div>
+      <div id="results" class="results" aria-live="polite"></div>
+
+      <div id="packRow" hidden>
+        <p class="row-label" id="packRowLabel">My pack</p>
+        <div class="chip-row" id="packPicks" role="group" aria-labelledby="packRowLabel"></div>
+      </div>
+
+      <p class="row-label">Quick picks</p>
+      <div class="chip-row" id="quickPicks" role="group" aria-label="Quick picks"></div>
+
+      <details class="browse">
+        <summary>Browse all animals by group</summary>
+        <div class="chip-row" id="groupChips" role="group" aria-label="Animal groups"></div>
+        <div class="chip-row" id="browseList"></div>
+      </details>
+
+      <details class="browse pack-panel" id="packPanel">
+        <summary>Store Pack: tick what you stock, print QR shelf tags</summary>
+        <p class="small-muted">Your list stays in this browser on this device. No account, and nothing is sent anywhere.</p>
+        <div class="pack-tools">
+          <label for="packQ" class="sr-only">Filter the list</label>
+          <input id="packQ" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Filter, e.g. tetra" />
+          <button type="button" class="chip chip-sm" id="packTick">Tick all shown</button>
+          <button type="button" class="chip chip-sm" id="packClear">Clear all</button>
+        </div>
+        <div class="pack-presets" role="group" aria-labelledby="presetLbl"><span id="presetLbl" class="row-label">One-click presets (adds to your pack):</span> <span id="presetBtns" class="chip-row"></span></div>
+        <p id="presetMsg" class="small-muted" role="status"></p>
+        <p id="packCount" class="pack-count" aria-live="polite">0 picked</p>
+        <div id="packList" class="pack-list"></div>
+        <fieldset class="pack-notes">
+          <legend>Optional notes for customers</legend>
+          <p class="small-muted">These ride inside each QR link, after the #. Browsers never send that part to any server, so only the customer's phone reads them. Leave blank for plain tags.</p>
+          <div class="pn-grid">
+            <label class="wide">Store / host name <input id="hn_st" maxlength="40" autocomplete="off" /></label>
+            <label>Tap water GH <input id="hn_gh" inputmode="decimal" autocomplete="off" placeholder="0–30" /></label>
+            <label>Tap water KH <input id="hn_kh" inputmode="decimal" autocomplete="off" placeholder="0–30" /></label>
+            <label>Tap water pH <input id="hn_ph" inputmode="decimal" autocomplete="off" placeholder="4–10" /></label>
+            <label>Quarantine days done <input id="hn_qd" inputmode="numeric" autocomplete="off" placeholder="0–90" /></label>
+            <label class="wide">Short note <input id="hn_n" maxlength="80" autocomplete="off" placeholder="e.g. Ask for Sam about live plants" /></label>
+          </div>
+          <p id="hnMsg" class="small-muted" role="status"></p>
+        </fieldset>
+        <div class="pack-actions">
+          <label for="tagPage">Tag sheet</label>
+          <select id="tagPage" disabled><option value="0">Pick animals first</option></select>
+          <button type="button" class="btn btn-green" id="tagPrintBtn" disabled>Print shelf tags</button>
+        </div>
+        <p class="small-muted">20 cut-out tags per Letter page, black and white. Each QR keeps its sheet version (?v=), so customers see a banner if the sheet changes after you print.</p>
+        <div id="tagPreview" class="tag-preview"></div>
+      </details>
+
+      <div class="staff-bar">
+        <div class="seg" role="group" aria-label="How much detail">
+          <button type="button" data-mode="floor" aria-pressed="true">Floor view</button>
+          <button type="button" data-mode="pro" aria-pressed="false">Pro detail</button>
+        </div>
+        <div class="print-opts" role="group" aria-label="What to print">
+          <label><input type="checkbox" id="pStaff" checked /> Staff copy</label>
+          <label><input type="checkbox" id="pCust" checked /> Customer copy</label>
+          <button type="button" class="btn btn-green" id="printBtn" disabled>Print</button>
+        </div>
+      </div>
+      <label class="region-opt" id="regionOpt" hidden><input type="checkbox" id="regionToggle" /> Show regional context (non-live notes, not stock)</label>
+    </section>
+
+    <section id="sheetArea" aria-live="polite">
+      <div class="empty-state no-print" id="emptyState">
+        <h2>How this works</h2>
+        <ol>
+          <li><strong>Find it:</strong> type a name or tap a quick pick.</li>
+          <li><strong>Check the red flags</strong> at the top in 5 seconds.</li>
+          <li><strong>Ask the buyer</strong> the questions out loud, then do the handoff steps.</li>
+          <li><strong>Print</strong> a staff copy (with your store's own policy lines) and a customer take-home copy.</li>
+        </ol>
+        <p class="small-muted">Tip: bookmark a sheet. Every animal has its own link, like <code>minipetlab.com/staff/?s=betta</code>.</p>
+      </div>
+      <div id="sheet"></div>
+    </section>
+
+    <details class="managers no-print" id="managers">
+      <summary><strong>For owners &amp; managers:</strong> help shape this tool</summary>
+      <p>Mini Pet Lab is free, ad-free and never tracks anyone. This page only gets better with real counter experience. If you run or lead a store, these are the questions that help most:</p>
+      <ol class="mgr-qs">
+        <li>Which 5 animals cause the most returns or wrong-tank sales with new staff?</li>
+        <li>What names do your labels and customers use that aren't found here?</li>
+        <li>Where do new hires lose the most time: tank sizes, water numbers, tankmates, copper or acclimation?</li>
+        <li>What do senior staff want that beginner sheets hide (GH/KH, flow, waste level, quarantine days)?</li>
+        <li>Would staff fill in the blank store-policy lines on the printout?</li>
+        <li>Tablet, phone or counter printer? Letter paper? Laser or inkjet?</li>
+        <li>What's one claim you wish customers could check on a neutral 1-page sheet before arguing at the counter?</li>
+      </ol>
+      <p>Print the one-page <a href="../#local" class="inline-link">Store Feedback &amp; Intake form</a> (in Printables & Forms) or email answers to <a class="mail-link" href="../#community-lab">email us</a>.</p>
+    </details>
+  </main>
+
+  <footer class="staff-foot no-print">
+    <p>Specs, not brands. No stock counts, no prices, no store details, no tracking. Your store's own policies always come first.</p>
+    <p>General guidance, not vet advice. <a href="../" class="inline-link">Family care site</a> · <a href="../#about" class="inline-link">About</a></p>
+  </footer>
+
+  <div id="tagPrint" class="tag-print" aria-hidden="true"></div>
+
+  <script src="../data.js"></script>
+  <script src="staff-data.js"></script>
+  <script src="qrgen.js"></script>
+  <script src="staff.js"></script>
+</body>
+</html>
