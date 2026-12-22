@@ -1592,6 +1592,8 @@ body.a11y-contrast .jf-q, body.a11y-contrast .jf-a, body.a11y-contrast .ask-line
   #soloPrint .ff-line i, #soloPrint .ff-lines i { height: 20pt; }
   #soloPrint .ff-table { font-size: 9.5pt; }
   #soloPrint .ff-table td { height: 20pt; }
+  #soloPrint .ff-table.compact td { height: 16.5pt; padding-top: 0; padding-bottom: 0; }
+  #soloPrint .ff-table.compact td:first-child { text-align: center; }
   #soloPrint .ff-terms { font-size: 10pt; }
   #soloPrint .ff-sigs { grid-template-columns: 1fr 1fr !important; margin-top: 26pt; }
   #soloPrint .ff-sigs i { height: 26pt; }
@@ -1762,3 +1764,197 @@ html.theme-dark .logo-on-dark { display: inline-block; }
 /* One brand green shared by the logo square and the word "Lab" (white magnifier 4:1 on it; text 4.6:1 on dark, 3.8:1 on light — logotype) */
 :root { --brand-green: #279150; }
 .brand-name .bn-b { color: var(--brand-green); }
+
+/* ---------- Quiz start screen: 4 client paths ---------- */
+.path-pick h3 { margin: 0 0 0.6rem; }
+.path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+@media (min-width: 760px) { .path-grid { grid-template-columns: repeat(4, 1fr); } }
+.path-card { display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; text-align: left; min-height: var(--tap); padding: 0.75rem 0.8rem; border: 2px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--pine); font: inherit; cursor: pointer; }
+.path-card strong { font-size: 1rem; }
+.path-card span:last-child { font-size: 0.84rem; color: var(--muted); line-height: 1.35; }
+.path-card:hover { border-color: var(--pine-mid); }
+.path-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.path-card.active { border-color: var(--pine); background: var(--sage); }
+.path-ic { font-size: 1.3rem; line-height: 1; }
+.gate-box { border: 2px solid var(--caution-line); background: var(--caution-bg); border-radius: var(--radius); padding: 0.8rem 0.9rem 0.2rem; margin: 0 0 1rem; min-width: 0; }
+.gate-box legend { font-weight: 800; padding: 0 0.4rem; color: var(--pine); }
+.quiz-sub { font-weight: 800; margin: 0.4rem 0 0.2rem; color: var(--pine); }
+.more-prefs { display: block; margin: 0 0 0.8rem; }
+.prep-first { border-left: 5px solid var(--caution-line); background: var(--caution-bg); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 1rem 0; }
+.prep-first h3, .prep-first h4 { margin: 0 0 0.35rem; }
+.prep-first ol, .prep-first ul { margin: 0.3rem 0 0; padding-left: 1.3rem; }
+.prep-first li { margin: 0.25rem 0; }
+.specs-drawer { margin: 0.5rem 0; border: 1px solid var(--border); border-radius: 10px; padding: 0.35rem 0.6rem; font-size: 0.86rem; }
+.specs-drawer summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.specs-drawer ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+.handoff-sel { width: 100%; max-width: 420px; min-height: var(--tap); font: inherit; padding: 0.4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--pine); }
+.handoff-out { margin-top: 1rem; }
+.handoff-out h4 { margin: 0.9rem 0 0.3rem; }
+.ok-note { color: var(--pine-mid); font-weight: 700; }
+.eco-filters { display: grid; gap: 0.2rem; margin: 0.6rem 0; }
+.eco-lib { display: grid; gap: 0.8rem; }
+@media (min-width: 760px) { .eco-lib { grid-template-columns: 1fr 1fr; } }
+.senses-reveal { margin: 1rem 0; border: 2px dashed var(--pine-mid); border-radius: 14px; padding: 0.6rem 0.9rem; background: var(--lavender); }
+.senses-reveal summary { cursor: pointer; font-weight: 700; min-height: var(--tap); display: flex; align-items: center; }
+.profile-card p { margin: 0.35rem 0; }
+.flash { outline: 3px solid var(--orange); outline-offset: 3px; }
+#speciesLib { margin-top: 1rem; }
+.profile-card, .eco-card { scroll-margin-top: 130px; }
+/* ---------- Help Now trees, calculators, colonies, skip cards ---------- */
+.tree-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0; }
+@media (min-width: 760px) { .tree-pick { grid-template-columns: repeat(4, 1fr); } }
+.tree-box { margin-top: 0.6rem; }
+.tree-box h5 { font-size: 1.05rem; margin: 0.5rem 0; }
+.tree-q { font-size: 1.05rem; }
+.tree-box .btn-ghost { margin-top: 0.6rem; }
+.vet-call { border-left: 5px solid var(--unsafe-line); background: var(--unsafe-bg); border-radius: 10px; padding: 0.5rem 0.8rem; margin: 0.8rem 0; }
+.mini-calcs { margin-top: 1.4rem; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.6rem 0; }
+.calc-grid label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; font-weight: 700; }
+.calc-grid input, .calc-grid select { min-height: var(--tap); font: inherit; padding: 0.3rem 0.5rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--pine); }
+.small-list { font-size: 0.9rem; padding-left: 1.2rem; }
+.colony-grid { display: grid; gap: 0.6rem; }
+@media (min-width: 760px) { .colony-grid { grid-template-columns: repeat(3, 1fr); } }
+.colony-card ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.skip-card h3 { font-size: 1.05rem; }
+.rules-links li { margin: 0.35rem 0; }
+.trouble-row { margin: 0.8rem 0; }
+#skipBox { margin-top: 1rem; }
+.calc-grid > label { min-width: 0; }
+.calc-grid input, .calc-grid select { width: 100%; max-width: 100%; box-sizing: border-box; }
+.price-bar[hidden] { display: none !important; }
+#sheetWater[hidden] { display: none !important; }
+/* Rocks & minerals project sheets: hide pet-only controls and panels */
+.proj-hide, .control-item[hidden], .trips-why[hidden] { display: none !important; }
+#sheetVerify[hidden]{display:none!important}
+/* Wave 6: Bioactive Biome filter + trophic loop */
+.biome-filter { margin: 0.75rem 0; padding: 0.6rem 0.8rem; border: 1px solid var(--line, #cfd8cf); border-radius: 12px; }
+.biome-filter summary { cursor: pointer; font-weight: 600; }
+.biome-chips .biome-h { margin: 0.6rem 0 0.3rem; font-weight: 700; }
+.biome-chips .eco-pets { flex-wrap: wrap; }
+.loop-box { margin: 0.75rem 0; padding: 0.6rem 0.8rem; border-left: 4px solid var(--green, #3d7a4f); border-radius: 8px; }
+.loop-box h4 { margin: 0 0 0.3rem; }
+.loop-list { margin: 0; padding-left: 1.2rem; }
+.loop-list li { margin: 0.15rem 0; overflow-wrap: anywhere; }
+.loop-see { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+#loopBox[hidden] { display: none !important; }
+@media print { .loop-box { border-left: 2pt solid #000; padding: 2pt 6pt; margin: 4pt 0; font-size: 9.5pt; } .loop-list li { margin: 0; } }
+
+/* v36 trust layer */
+.tier1-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 0.2rem; }
+.tier1-chips .door-tag { margin: 0; }
+.changed-banner[hidden], #sheetHazard[hidden] { display: none !important; }
+.changed-banner { margin: 0.6rem 0; }
+.changed-banner ul { margin: 0.35rem 0 0.35rem 1.1rem; padding: 0; }
+.t2 { font-style: italic; font-size: 0.92em; text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; white-space: nowrap; }
+.rules-drawer { margin: 0.8rem 0; }
+.rules-drawer h5 { margin: 0.8rem 0 0.3rem; font-size: 0.95rem; }
+.rd-list { margin: 0 0 0.4rem 1.1rem; padding: 0; }
+.rd-list li { margin: 0.25rem 0; overflow-wrap: anywhere; }
+.rd-meta, .rd-foot { font-size: 0.9rem; overflow-wrap: anywhere; }
+.rd-cite { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; padding: 0.5rem 0.6rem; border: 1px dashed currentColor; border-radius: 6px; overflow-wrap: anywhere; }
+.ff-sigs { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+@media print { #soloPrint .ff-sigs { grid-template-columns: repeat(auto-fit, minmax(120pt, 1fr)) !important; } }
+
+/* v37: region picker, store / host notes banner */
+.tag-grey { background: #4E5652; color: #FFFFFF; }
+.region-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 0.6rem 0 0.2rem; font-weight: 600; }
+.region-pick select { min-height: 44px; max-width: 100%; padding: 0.3rem 0.5rem; border-radius: 10px; border: 1.5px solid var(--border, #C9D3CC); background: var(--surface, #fff); color: inherit; font: inherit; }
+.rd-status { display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.45rem; margin: 0 0.25rem 0.1rem 0; vertical-align: 1px; }
+.host-notes[hidden] { display: none !important; }
+.host-notes { margin: 0 0 0.8rem; border-left: 5px solid var(--pine-mid); overflow-wrap: anywhere; }
+.host-notes .hn-head { margin: 0 0 0.25rem; }
+.host-notes ul { margin: 0.2rem 0 0.35rem 1.1rem; padding: 0; }
+.host-notes .small-muted { margin: 0; }
+#sheetLegal { overflow-wrap: anywhere; }
+/* v38: trade-name notes in the jump search */
+.jump-trade { padding: 0.5rem 0.75rem; border-left: 4px solid var(--orange-dark); font-size: 0.86rem; }
+.jump-trade strong { display: block; }
+.jump-trade span { display: block; color: var(--muted, #555); }
+
+/* v38: Mix & Match Matrix + Mega Master Quiz */
+.mx-intro { margin: 0 0 1rem; }
+.mx-block { margin: 0 0 1.6rem; padding: 1rem; border: 1px solid var(--border, #D5DDD7); border-radius: 16px; background: var(--surface, #fff); }
+.mx-block h3 { margin-top: 0; }
+.mx-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.mx-pick select { flex: 1 1 14rem; min-width: 0; max-width: 100%; min-height: 44px; padding: 0.35rem 0.6rem; border-radius: 10px; border: 1.5px solid var(--border, #C9D3CC); background: var(--surface, #fff); color: inherit; font: inherit; }
+.mx-pick .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.mx-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; }
+.mx-chip { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.15rem 0.25rem 0.15rem 0.7rem; border-radius: 999px; border: 1.5px solid var(--pine-mid); max-width: 100%; }
+.mx-chip a { color: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.mx-x { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.3rem; cursor: pointer; }
+.mx-summary { padding: 0.7rem 0.9rem; border-radius: 12px; border-left: 6px solid; margin-bottom: 0.6rem; }
+.mx-green { border-color: #2E7D4F; } .mx-amber { border-color: #B26A00; } .mx-red { border-color: #A12A2A; }
+.mx-summary.mx-green { background: rgba(46,125,79,0.12); } .mx-summary.mx-amber { background: rgba(178,106,0,0.12); } .mx-summary.mx-red { background: rgba(161,42,42,0.12); }
+.mx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
+.mx-facts div { padding: 0.45rem 0.6rem; border: 1px solid var(--border, #D5DDD7); border-radius: 10px; }
+.mx-facts dt { font-size: 0.8rem; opacity: 0.85; } .mx-facts dd { margin: 0; font-weight: 700; }
+.mx-notes { margin: 0.4rem 0 0.8rem 1.1rem; padding: 0; }
+.mx-pairs { list-style: none; margin: 0; padding: 0; }
+.mx-pairs > li { padding: 0.55rem 0.7rem; margin-bottom: 0.5rem; border-left: 5px solid; border-radius: 8px; background: rgba(127,127,127,0.06); overflow-wrap: anywhere; }
+.mx-pairs ul { margin: 0.3rem 0 0 1.1rem; padding: 0; }
+.mx-badge { display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.1rem 0.5rem; border-radius: 999px; color: #fff; background: #4E5652; }
+.mx-green .mx-badge { background: #2E7D4F; } .mx-amber .mx-badge { background: #9A5B00; } .mx-red .mx-badge { background: #A12A2A; }
+.mx-r-red::marker { color: #A12A2A; } .mx-r-amber::marker { color: #B26A00; }
+.mega-set { border: 0; margin: 0 0 0.7rem; padding: 0; min-width: 0; }
+.mega-set legend { font-weight: 700; margin-bottom: 0.3rem; }
+.mega-opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mega-opt { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.2rem 0.7rem; border: 1.5px solid var(--border, #C9D3CC); border-radius: 999px; cursor: pointer; max-width: 100%; }
+.mega-opt input { width: 18px; height: 18px; flex-shrink: 0; }
+.mega-opt:has(input:checked) { border-color: var(--pine-mid); background: rgba(46,125,79,0.12); font-weight: 700; }
+.mega-card { margin: 0.8rem 0; padding: 0.8rem 0.9rem; border: 1px solid var(--border, #D5DDD7); border-left: 6px solid; border-radius: 12px; overflow-wrap: anywhere; }
+.mega-card header { margin-bottom: 0.4rem; }
+.mega-trio { display: grid; gap: 0.45rem; margin: 0 0 0.5rem; }
+.mega-trio dt { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; }
+.mega-trio dd { margin: 0; }
+.mega-caution { margin: 0.3rem 0; font-weight: 600; }
+.mx-plan-link { margin: 0 0 0.6rem; }
+.home-matrix { margin-top: 0.3rem; }
+
+/* ---------- v39: display-tank card, Starter Trio print, Mega Quiz path ---------- */
+.mx-cardbar { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px dashed var(--line, #C9D3CC); }
+.mx-cardbar label { flex: 1 1 100%; font-size: 0.88rem; font-weight: 600; }
+.mx-cardbar input { flex: 1 1 12rem; min-width: 0; max-width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--line, #C9D3CC); border-radius: 8px; font: inherit; }
+.mega-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.mega-path { margin: 0.3rem 0 0.8rem; font-size: 0.92rem; }
+.pill-mega { font-weight: 700; }
+@media print {
+  #soloPrint .mxp-card { color: #000; font-size: 10.5pt; line-height: 1.35; border: 2pt solid #000; padding: 14pt 16pt; margin: 0; max-height: 9.9in; overflow: hidden; }
+  #soloPrint .mxp-head { display: flex; justify-content: space-between; gap: 12pt; align-items: flex-start; border-bottom: 1.5pt solid #000; padding-bottom: 8pt; margin-bottom: 8pt; }
+  #soloPrint .mxp-kicker { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+  #soloPrint .mxp-head h2 { font-size: 20pt; margin: 2pt 0 4pt; color: #000; }
+  #soloPrint .mxp-verdict { display: inline-block; border: 1.5pt solid #000; padding: 2pt 8pt; font-weight: 800; font-size: 12pt; margin: 0; }
+  #soloPrint .mxp-red { border-width: 3pt; }
+  #soloPrint .mxp-amber { border-style: dashed; }
+  #soloPrint .mxp-sub { font-size: 9pt; margin: 4pt 0 0; }
+  #soloPrint .mxp-qr { width: 1.35in; flex: 0 0 1.35in; text-align: center; font-size: 7.5pt; }
+  #soloPrint .mxp-qr svg { width: 1.35in; height: 1.35in; display: block; }
+  #soloPrint .mxp-animals, #soloPrint .mxp-list, #soloPrint .mxp-notes, #soloPrint .mxp-pairs { margin: 0 0 6pt; padding-left: 14pt; }
+  #soloPrint .mxp-list { list-style: none; padding-left: 0; }
+  #soloPrint .mxp-list li { display: flex; gap: 6pt; align-items: flex-start; margin-bottom: 2pt; }
+  #soloPrint .mxp-box { flex: 0 0 9pt; width: 9pt; height: 9pt; border: 1pt solid #000; margin-top: 2pt; }
+  #soloPrint .mxp-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4pt; margin: 6pt 0 8pt; }
+  #soloPrint .mxp-facts div { border: 1pt solid #000; padding: 3pt 5pt; }
+  #soloPrint .mxp-facts dt { font-size: 8pt; text-transform: uppercase; }
+  #soloPrint .mxp-facts dd { margin: 0; font-weight: 700; }
+  #soloPrint .mxp-card h3 { font-size: 11.5pt; margin: 6pt 0 3pt; color: #000; }
+  #soloPrint .mxp-pairs li { margin-bottom: 2pt; font-size: 9.5pt; }
+  #soloPrint .mxp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  #soloPrint .mxp-foot { font-size: 8pt; margin-top: 8pt; border-top: 1pt solid #000; padding-top: 4pt; }
+}
+@media print {
+  #soloPrint .mxp-two { columns: 2; column-gap: 14pt; }
+  #soloPrint .mxp-two li { break-inside: avoid; }
+  #soloPrint .mxp-dense li { font-size: 9pt; margin-bottom: 1pt; line-height: 1.28; }
+}
+@media print {
+  /* Wider spacing stays on screen; the one-page cards print at normal spacing so they always fit Letter. */
+  body.a11y-spacing #soloPrint .mxp-card, body.a11y-spacing #soloPrint .mxp-card * { letter-spacing: normal !important; word-spacing: normal !important; }
+  body.a11y-spacing #soloPrint .mxp-card p, body.a11y-spacing #soloPrint .mxp-card li { line-height: 1.32 !important; }
+}
+
+/* v40: setup-effort tier badge (replaces the old price estimates on every sheet) */
+.effort-badge { display: inline-block; font-size: 0.78rem; font-weight: 800; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1.5px solid currentColor; margin-right: 0.3rem; white-space: nowrap; }
+.effort-low { color: #1E6B3A; } .effort-med { color: #8A5A00; } .effort-high { color: #9B2C1F; }
+html.theme-dark .effort-low { color: #7FD49B; } html.theme-dark .effort-med { color: #F2C46B; } html.theme-dark .effort-high { color: #F49A8C; }
+@media print { .effort-badge { color: #000 !important; border-color: #000 !important; } }

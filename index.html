@@ -125,9 +125,9 @@
           </select>
         </label>
         <a id="langBack" class="lang-back" href="https://minipetlab.com/" hidden>English</a>
-        <div class="region-toggle" role="group" aria-label="Region for prices and units">
-          <button type="button" data-region="ca" aria-pressed="true" aria-label="Region: Canada (CAD, °C)" title="Canada: prices in CAD, temperatures in °C">CA</button>
-          <button type="button" data-region="us" aria-pressed="false" aria-label="Region: United States (USD, °F)" title="United States: prices in USD, temperatures in °F">US</button>
+        <div class="region-toggle" role="group" aria-label="Region for units">
+          <button type="button" data-region="ca" aria-pressed="true" aria-label="Region: Canada (°C, metric)" title="Canada: temperatures in °C, metric units">CA</button>
+          <button type="button" data-region="us" aria-pressed="false" aria-label="Region: United States (°F, US units)" title="United States: temperatures in °F, US units">US</button>
         </div>
         <div class="a11y-wrap">
           <button id="a11yBtn" class="calm-btn a11y-btn" type="button" aria-expanded="false" aria-controls="a11yPanel" title="Accessibility: Calm Mode, text size, contrast and more">
@@ -193,8 +193,8 @@
           <div class="m-text">
             <span class="m-tag tag-green">Setup &amp; Specs</span>
             <h2>Plan &amp; Shop</h2>
-            <p class="m-sub">(costs, timeline &amp; spec list)</p>
-            <p class="m-brief">See real CAD/USD budgets, a 4-step setup timeline and a brand-free printable spec list.</p>
+            <p class="m-sub">(effort, timeline &amp; spec list)</p>
+            <p class="m-brief">See the setup effort, a 4-step setup timeline and a brand-free printable spec list.</p>
             <span class="m-btn btn-pine">Open My Spec Sheet →</span>
           </div>
         </a>
@@ -220,6 +220,7 @@
         </a>
       </div>
       <p class="home-words"><a href="#words" data-go="words"><img src="images/icon-dictionary.png" alt="" class="hw-ic" width="28" height="24" /> New to the hobby? Look up terms in the Hobby Dictionary</a><span class="hw-sep" aria-hidden="true"> · </span><a href="#passport" data-go="passport"><img src="images/icon-passport-v3.svg" alt="" class="hw-ic hw-ic-lg" width="40" height="40" /> Free Pet Passport</a></p>
+      <p class="home-words home-matrix"><a href="#matrix" data-go="matrix">🧪 Mix &amp; Match: will these live together?</a><span class="hw-sep" aria-hidden="true"> · </span><a href="#matrix" data-go="matrix" data-focus="megaTitle">Mega Master Quiz: build a Starter Trio</a></p>
       <a href="#community-lab" data-go="community-lab" class="cl-banner">
         <img src="images/icon-bookworm.svg" alt="" width="64" height="64" class="cl-bug" />
         <span><strong>Nerd Out &amp; Share Hacks</strong><span>Found an odd tool that works? Got data or suggestions? Start here →</span></span>
@@ -242,19 +243,108 @@
           <button type="button" class="pill-btn active" data-qmode="pet" aria-pressed="true">Match a Pet</button>
           <button type="button" class="pill-btn" data-qmode="eco" aria-pressed="false">Match an Ecosystem</button>
           <button type="button" class="pill-btn" data-qmode="room" aria-pressed="false">Room &amp; Air</button>
+          <button type="button" class="pill-btn" data-qmode="proof" aria-pressed="false">Pet-Proof Room</button>
+          <button type="button" class="pill-btn pill-mega" data-go="matrix" data-focus="megaTitle">Starter Trio: Mega Quiz →</button>
         </div>
+        <p class="mega-path no-print">Want a matched tank or vivarium, not just one pet? <a href="#matrix" data-go="matrix" data-focus="megaTitle" class="inline-link">Build a Starter Trio</a>: main animal, plant role and cleanup crew, checked by the Mix &amp; Match Matrix.</p>
         <p class="view-lead" id="quizLead">No idea what suits your room? Pick what feels right—we'll show your top 3 matches.</p>
+
+        <!-- Start screen: 4 client paths -->
+        <section class="path-pick panel" id="pathPick" aria-labelledby="path-h">
+          <h3 id="path-h">Start here: which sounds like you?</h3>
+          <div class="path-grid" role="group" aria-labelledby="path-h">
+            <button type="button" class="path-card" data-path="fast" aria-pressed="false"><span class="path-ic" aria-hidden="true">⚡</span><strong>Fast-track</strong><span>Busy? 5 quick checks, then your top 3.</span></button>
+            <button type="button" class="path-card" data-path="calm" aria-pressed="false"><span class="path-ic" aria-hidden="true">🌿</span><strong>Calm room</strong><span>Pick by light, sound, motion and feel.</span></button>
+            <button type="button" class="path-card" data-path="class" aria-pressed="false"><span class="path-ic" aria-hidden="true">🏫</span><strong>Classroom or group</strong><span>Safe picks, life cycles, holiday care.</span></button>
+            <button type="button" class="path-card" data-path="handoff" aria-pressed="false"><span class="path-ic" aria-hidden="true">🤝</span><strong>Care handoff</strong><span>Got a pet already? Next 7 days, step by step.</span></button>
+          </div>
+          <p class="small-muted" id="pathNote">Or skip this and use the full quiz below.</p>
+        </section>
+
+        <!-- Path 4: care handoff -->
+        <div class="panel handoff-panel" id="handoffPanel" hidden>
+          <h3>Care handoff: the next 7 days</h3>
+          <p class="small-muted">For adopters, returning keepers and staff handing a pet to a new home. General care steps, not vet advice.</p>
+          <label for="handoffSel" class="quiz-label">1. Which animal?</label>
+          <select id="handoffSel" class="handoff-sel"></select>
+          <p class="quiz-label mt-1" id="ho-checks">2. Quick checks <span class="small-muted">(tick what's true today)</span></p>
+          <div class="pill-row handoff-checks" role="group" aria-labelledby="ho-checks">
+            <label class="pill-check"><input type="checkbox" value="setup" /> <span>Home set up and holding temperature 24+ hrs</span></label>
+            <label class="pill-check"><input type="checkbox" value="test" /> <span>Water test: ammonia and nitrite 0 (water pets)</span></label>
+            <label class="pill-check"><input type="checkbox" value="lid" /> <span>Lid or doors close and lock</span></label>
+            <label class="pill-check"><input type="checkbox" value="thermo" /> <span>Thermostat on every heat source (or no heat needed)</span></label>
+            <label class="pill-check"><input type="checkbox" value="eating" /> <span>Ate normally at its last home</span></label>
+          </div>
+          <button type="button" id="runHandoffBtn" class="btn btn-orange">Show My Next 7 Days →</button>
+          <div id="handoffResult" aria-live="polite"></div>
+        </div>
 
       <!-- Quiz 2: ecosystem & sensory vibe -->
       <div class="panel eco-quiz" id="ecoQuiz" hidden>
-        <p class="small-muted">Four quick questions about how you want your room to <em>feel</em>—including plant-only and stone-only setups.</p>
+        <p class="small-muted">Five quick questions about how you want your room to <em>feel</em>, from plant-only jars to living reefs. 100 ecosystems, matched to your space.</p>
         <div class="quiz-group"><p class="quiz-label" id="eq-vibe">1. What feels best to you?</p><div class="pill-row" data-eq="vibe" role="group" aria-labelledby="eq-vibe"></div></div>
         <div class="quiz-group"><p class="quiz-label" id="eq-element">2. Main element</p><div class="pill-row" data-eq="element" role="group" aria-labelledby="eq-element"></div></div>
         <div class="quiz-group"><p class="quiz-label" id="eq-care">3. Care pace</p><div class="pill-row" data-eq="care" role="group" aria-labelledby="eq-care"></div></div>
         <div class="quiz-group"><p class="quiz-label" id="eq-fauna">4. Living creatures?</p><div class="pill-row" data-eq="fauna" role="group" aria-labelledby="eq-fauna"></div></div>
+        <div class="quiz-group"><p class="quiz-label" id="eq-size">5. Setup size</p><div class="pill-row" data-eq="size" role="group" aria-labelledby="eq-size"></div></div>
         <button id="runEcoBtn" type="button" class="btn btn-orange">Show My Ecosystem Matches →</button>
+        <p id="ecoNote" class="allergy-note hidden" aria-live="polite"></p>
         <div id="ecoResults" class="matches-grid" aria-live="polite"></div>
+        <button type="button" id="ecoMoreBtn" class="btn btn-ghost" hidden>Show 3 more →</button>
+        <details id="ecoLibrary" class="think-twice mt-1">
+          <summary><strong>Browse all <span id="ecoCount">100</span> ecosystems</strong> <span class="small-muted">filter by size, path and type</span></summary>
+          <div class="eco-filters">
+            <p class="quiz-label" id="el-size">Setup size</p><div class="pill-row" data-elf="size" role="group" aria-labelledby="el-size"></div>
+            <p class="quiz-label" id="el-path">Path</p><div class="pill-row" data-elf="path" role="group" aria-labelledby="el-path"></div>
+            <label for="elSec" class="quiz-label">Type</label>
+            <select id="elSec" class="handoff-sel"></select>
+          </div>
+          <p class="small-muted" id="elShown" aria-live="polite"></p>
+          <div id="ecoLibList" class="eco-lib"></div>
+        </details>
         <p class="small-muted mt-1">Sensory notes describe what you'll see, hear, smell or feel—general wellbeing ideas, not health claims.</p>
+      </div>
+
+      <!-- Quiz 4: Pet-proof the room for one animal -->
+      <div class="panel proof-quiz" id="proofQuiz" hidden>
+        <p class="small-muted">Six quick questions about the spot you picked. You get a checklist for <em>this</em> animal, and a printable page. Nothing is saved.</p>
+        <label for="proofSel" class="quiz-label">1. Which animal?</label>
+        <select id="proofSel" class="handoff-sel"></select>
+        <p class="quiz-label mt-1" id="pf-who">2. Who shares the room? <span class="small-muted">(pick any)</span></p>
+        <div class="pill-row proof-who" role="group" aria-labelledby="pf-who">
+          <label class="pill-check"><input type="checkbox" value="under5" /> <span>Kids under 5</span></label>
+          <label class="pill-check"><input type="checkbox" value="cat" /> <span>Cats</span></label>
+          <label class="pill-check"><input type="checkbox" value="dog" /> <span>Dogs</span></label>
+          <label class="pill-check"><input type="checkbox" value="bird" /> <span>Free-roaming birds</span></label>
+        </div>
+        <p class="quiz-label mt-1" id="pf-floor">3. Floor</p>
+        <div class="pill-row" data-proof="floor" role="group" aria-labelledby="pf-floor">
+          <button type="button" class="pill-btn active" data-value="carpet" aria-pressed="true">Carpet</button>
+          <button type="button" class="pill-btn" data-value="wood" aria-pressed="false">Hardwood / laminate</button>
+          <button type="button" class="pill-btn" data-value="tile" aria-pressed="false">Tile</button>
+        </div>
+        <label class="pill-check mt-1"><input type="checkbox" id="proofRent" /> <span>Renting, or the lease has pet or water limits</span></label>
+        <p class="quiz-label mt-1" id="pf-power">4. Power</p>
+        <div class="pill-row" data-proof="power" role="group" aria-labelledby="pf-power">
+          <button type="button" class="pill-btn" data-value="gfci" aria-pressed="false">GFCI outlet nearby</button>
+          <button type="button" class="pill-btn active" data-value="std" aria-pressed="true">Standard outlet</button>
+          <button type="button" class="pill-btn" data-value="ext" aria-pressed="false">Needs an extension cord</button>
+        </div>
+        <p class="quiz-label mt-1" id="pf-amb">5. The spot <span class="small-muted">(pick any)</span></p>
+        <div class="pill-row proof-amb" role="group" aria-labelledby="pf-amb">
+          <label class="pill-check"><input type="checkbox" value="sun" /> <span>Direct sun from a window</span></label>
+          <label class="pill-check"><input type="checkbox" value="vent" /> <span>Heating or AC vent nearby</span></label>
+          <label class="pill-check"><input type="checkbox" value="cold" /> <span>Drafty, or below 16°C (61°F) in winter</span></label>
+        </div>
+        <p class="quiz-label mt-1" id="pf-lid">6. Lid or doors</p>
+        <div class="pill-row" data-proof="lid" role="group" aria-labelledby="pf-lid">
+          <button type="button" class="pill-btn" data-value="lock" aria-pressed="false">Locking or clipped</button>
+          <button type="button" class="pill-btn" data-value="mesh" aria-pressed="false">Mesh or screen top</button>
+          <button type="button" class="pill-btn" data-value="open" aria-pressed="false">Open top</button>
+          <button type="button" class="pill-btn active" data-value="none" aria-pressed="true">No lid yet</button>
+        </div>
+        <button id="runProofBtn" type="button" class="btn btn-orange mt-1">Show My Room Checklist →</button>
+        <div id="proofResult" aria-live="polite"></div>
       </div>
 
       <!-- Quiz 3: Room & Air check -->
@@ -266,79 +356,16 @@
       </div>
 
       <div class="panel" id="petQuiz">
+        <fieldset class="gate-box" id="gateBox">
+          <legend>Safety checks first</legend>
+          <p class="small-muted">These rule out pets that can't work in your home, so you never fall for an impossible match.</p>
         <div class="quiz-group">
-          <p class="quiz-label" id="q-vibe">1. What do you want to look at every day?</p>
-          <div class="pill-row" data-question="vibe" role="group" aria-labelledby="q-vibe">
-            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Surprise Me</button>
-            <button type="button" class="pill-btn" data-value="water" aria-pressed="false">Underwater Garden</button>
-            <button type="button" class="pill-btn" data-value="jungle" aria-pressed="false">Mini Jungle</button>
-            <button type="button" class="pill-btn" data-value="desert" aria-pressed="false">Warm Desert Rocks</button>
-            <button type="button" class="pill-btn" data-value="tiny" aria-pressed="false">Tiny Weird Movers</button>
-          </div>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-time">2. Weekly care time you can realistically give:</p>
-          <div class="pill-row" data-question="time" role="group" aria-labelledby="q-time">
-            <button type="button" class="pill-btn active" data-value="low" aria-pressed="true">Under 30 min / wk</button>
-            <button type="button" class="pill-btn" data-value="med" aria-pressed="false">1–2 hrs / wk</button>
-            <button type="button" class="pill-btn" data-value="high" aria-pressed="false">3+ hrs / wk</button>
-          </div>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-space">3. Where will it live?</p>
-          <div class="pill-row" data-question="space" role="group" aria-labelledby="q-space">
-            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Not sure yet</button>
-            <button type="button" class="pill-btn" data-value="1" aria-pressed="false">Desk corner (under 1 ft)</button>
-            <button type="button" class="pill-btn" data-value="2" aria-pressed="false">Dresser / nightstand (2 ft)</button>
-            <button type="button" class="pill-btn" data-value="4" aria-pressed="false">Dedicated stand (3–4 ft)</button>
-          </div>
-          <p class="small-muted mt-1">Tanks get heavy fast—check your furniture with <a href="#safety" data-go="safety" data-opentab="calc" class="inline-link">Will My Desk Hold It?</a></p>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-hand">4. Watch-only or gentle handling?</p>
-          <div class="pill-row" data-question="handling" role="group" aria-labelledby="q-hand">
-            <button type="button" class="pill-btn active" data-value="watch" aria-pressed="true">Watch-Only (Living Art)</button>
-            <button type="button" class="pill-btn" data-value="hold" aria-pressed="false">Gentle Handling OK</button>
-          </div>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-food">5. The "Ew" Filter (Feeding comfort):</p>
-          <div class="pill-row" data-question="food" role="group" aria-labelledby="q-food">
-            <button type="button" class="pill-btn active" data-value="nobugs" aria-pressed="true">Pellets / Powders Only (No Bugs!)</button>
-            <button type="button" class="pill-btn" data-value="bugs" aria-pressed="false">Live Bugs &amp; Worms Are Fine</button>
-            <button type="button" class="pill-btn" data-value="mice" aria-pressed="false">Frozen Mice Are Fine</button>
-          </div>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-awake">6. Will you see it awake?</p>
-          <div class="pill-row" data-question="awake" role="group" aria-labelledby="q-awake">
-            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Don't mind</button>
-            <button type="button" class="pill-btn" data-value="day" aria-pressed="false">Daytime</button>
-            <button type="button" class="pill-btn" data-value="night" aria-pressed="false">Evening / Night</button>
-          </div>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-life">7. How many years can your family commit?</p>
-          <div class="pill-row" data-question="life" role="group" aria-labelledby="q-life">
-            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Not sure yet</button>
-            <button type="button" class="pill-btn" data-value="short" aria-pressed="false">Under 5 yrs</button>
-            <button type="button" class="pill-btn" data-value="mid" aria-pressed="false">5–15 yrs</button>
-            <button type="button" class="pill-btn" data-value="long" aria-pressed="false">15+ yrs</button>
-          </div>
-        </div>
-
-        <div class="quiz-group">
-          <p class="quiz-label" id="q-family">8. Family check <span class="small-muted">(optional, pick any)</span></p>
+          <p class="quiz-label" id="q-family">A. Who lives or learns here? <span class="small-muted">(pick any)</span></p>
           <div class="pill-row family-row" role="group" aria-labelledby="q-family">
-            <label class="pill-check"><input type="checkbox" value="under5" /> <span>Child under 5 at home</span></label>
+            <label class="pill-check"><input type="checkbox" value="under5" /> <span>Child under 5 (home or group)</span></label>
             <label class="pill-check"><input type="checkbox" value="risk" /> <span>Someone 65+, pregnant, or with a weak immune system</span></label>
             <label class="pill-check"><input type="checkbox" value="noac" /> <span>No AC in summer</span></label>
+            <label class="pill-check"><input type="checkbox" value="catdog" /> <span>Cat or dog at home</span></label>
             <label class="pill-check"><input type="checkbox" value="travel" /> <span>Away often / travel a lot</span></label>
             <label class="pill-check"><input type="checkbox" value="moving" /> <span>Renting or moving soon</span></label>
             <label class="pill-check"><input type="checkbox" value="zerobug" /> <span>Zero bugs (no insects at all)</span></label>
@@ -346,7 +373,7 @@
         </div>
 
         <div class="quiz-group">
-          <p class="quiz-label" id="q-allergy">9. Allergies or sensitivities at home? <span class="small-muted">(optional, pick any)</span></p>
+          <p class="quiz-label" id="q-allergy">B. Allergies or sensitivities? <span class="small-muted">(pick any)</span></p>
           <div class="pill-row allergy-row" role="group" aria-labelledby="q-allergy">
             <label class="pill-check"><input type="checkbox" value="hay" /> <span>Grass / Hay</span></label>
             <label class="pill-check"><input type="checkbox" value="dander" /> <span>Dander / Fur</span></label>
@@ -357,15 +384,132 @@
           </div>
         </div>
 
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-heat">C. Can you run a heater or heat lamp on a thermostat?</p>
+          <div class="pill-row" data-gate="heat" role="group" aria-labelledby="q-heat">
+            <button type="button" class="pill-btn active" data-value="yes" aria-pressed="true">Yes</button>
+            <button type="button" class="pill-btn" data-value="no" aria-pressed="false">No / rather not</button>
+          </div>
+          <p class="small-muted mt-1">"No" keeps only pets that live at normal room temperature (about 18–24°C / 64–75°F).</p>
+        </div>
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-rules">D. Local rules</p>
+          <div class="pill-row rules-row" role="group" aria-labelledby="q-rules">
+            <label class="pill-check"><input type="checkbox" value="nolegal" /> <span>Hide pets that are banned or need permits in some places</span></label>
+          </div>
+        </div>
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-ready">E. Is the home ready yet?</p>
+          <div class="pill-row" data-gate="ready" role="group" aria-labelledby="q-ready">
+            <button type="button" class="pill-btn active" data-value="none" aria-pressed="true">Not set up yet</button>
+            <button type="button" class="pill-btn" data-value="new" aria-pressed="false">Set up, under 2 weeks</button>
+            <button type="button" class="pill-btn" data-value="ready" aria-pressed="false">Running 2+ weeks, lid and thermostat on</button>
+          </div>
+        </div>
+        </fieldset>
+        <p class="quiz-sub" id="prefsHead">Your preferences</p>
+        <div class="quiz-group pref-q">
+          <p class="quiz-label" id="q-vibe">What do you want to look at every day?</p>
+          <div class="pill-row" data-question="vibe" role="group" aria-labelledby="q-vibe">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Surprise Me</button>
+            <button type="button" class="pill-btn" data-value="water" aria-pressed="false">Underwater Garden</button>
+            <button type="button" class="pill-btn" data-value="jungle" aria-pressed="false">Mini Jungle</button>
+            <button type="button" class="pill-btn" data-value="desert" aria-pressed="false">Warm Desert Rocks</button>
+            <button type="button" class="pill-btn" data-value="tiny" aria-pressed="false">Tiny Weird Movers</button>
+            <button type="button" class="pill-btn" data-value="fur" aria-pressed="false">Small &amp; Furry</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-time">Weekly care time you can realistically give:</p>
+          <div class="pill-row" data-question="time" role="group" aria-labelledby="q-time">
+            <button type="button" class="pill-btn active" data-value="low" aria-pressed="true">Under 30 min / wk</button>
+            <button type="button" class="pill-btn" data-value="med" aria-pressed="false">1–2 hrs / wk</button>
+            <button type="button" class="pill-btn" data-value="high" aria-pressed="false">3+ hrs / wk</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-space">Where will it live?</p>
+          <div class="pill-row" data-question="space" role="group" aria-labelledby="q-space">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Not sure yet</button>
+            <button type="button" class="pill-btn" data-value="1" aria-pressed="false">Small: desk corner (under 1 ft)</button>
+            <button type="button" class="pill-btn" data-value="2" aria-pressed="false">Medium: dresser (2 ft)</button>
+            <button type="button" class="pill-btn" data-value="4" aria-pressed="false">Big: stand (3–4 ft)</button>
+          </div>
+          <p class="small-muted mt-1">Tanks get heavy fast—check your furniture with <a href="#safety" data-go="safety" data-opentab="calc" class="inline-link">Will My Desk Hold It?</a></p>
+        </div>
+
+        <div class="quiz-group pref-q">
+          <p class="quiz-label" id="q-hand">Watch-only or gentle handling?</p>
+          <div class="pill-row" data-question="handling" role="group" aria-labelledby="q-hand">
+            <button type="button" class="pill-btn active" data-value="watch" aria-pressed="true">Watch-Only (Living Art)</button>
+            <button type="button" class="pill-btn" data-value="hold" aria-pressed="false">Gentle Handling OK</button>
+          </div>
+        </div>
+
+        <div class="quiz-group">
+          <p class="quiz-label" id="q-food">The "Ew" Filter (Feeding comfort):</p>
+          <div class="pill-row" data-question="food" role="group" aria-labelledby="q-food">
+            <button type="button" class="pill-btn active" data-value="nobugs" aria-pressed="true">Pellets / Powders Only (No Bugs!)</button>
+            <button type="button" class="pill-btn" data-value="bugs" aria-pressed="false">Live Bugs &amp; Worms Are Fine</button>
+            <button type="button" class="pill-btn" data-value="mice" aria-pressed="false">Frozen Mice Are Fine</button>
+          </div>
+        </div>
+
+        <div class="quiz-group pref-q">
+          <p class="quiz-label" id="q-awake">Will you see it awake?</p>
+          <div class="pill-row" data-question="awake" role="group" aria-labelledby="q-awake">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Don't mind</button>
+            <button type="button" class="pill-btn" data-value="day" aria-pressed="false">Daytime</button>
+            <button type="button" class="pill-btn" data-value="night" aria-pressed="false">Evening / Night</button>
+          </div>
+        </div>
+
+        <div class="quiz-group pref-q">
+          <p class="quiz-label" id="q-life">How many years can your family commit?</p>
+          <div class="pill-row" data-question="life" role="group" aria-labelledby="q-life">
+            <button type="button" class="pill-btn active" data-value="any" aria-pressed="true">Not sure yet</button>
+            <button type="button" class="pill-btn" data-value="short" aria-pressed="false">Under 5 yrs</button>
+            <button type="button" class="pill-btn" data-value="mid" aria-pressed="false">5–15 yrs</button>
+            <button type="button" class="pill-btn" data-value="long" aria-pressed="false">15+ yrs</button>
+          </div>
+        </div>
+
+        <button type="button" id="morePrefsBtn" class="link-btn more-prefs" hidden>Show 4 more preference questions</button>
         <button id="runQuizBtn" type="button" class="btn btn-orange">Show My Top 3 Matches →</button>
         <p id="allergyNote" class="allergy-note hidden" aria-live="polite"></p>
 
+        <div id="prepFirst" class="prep-first" hidden aria-live="polite"></div>
         <div id="quizFallback" class="quiz-fallback hidden" aria-live="polite"></div>
         <div id="quizResults" class="matches-grid" aria-live="polite"></div>
+        <div id="proofNudge" class="prep-first" hidden></div>
+        <div id="quizAlso" class="quiz-also"></div>
+        <div id="sensesReveal" class="senses-reveal" hidden aria-live="polite"></div>
         <div id="quizAfter" class="quiz-after hidden">
           <button type="button" id="compareTopBtn" class="btn btn-ghost">Compare these side by side ↓</button>
         </div>
       </div>
+
+      <!-- Species library: 95 short profiles -->
+      <details id="speciesLib" class="think-twice panel">
+        <summary><strong>Browse all <span id="slCount">117</span> species</strong> <span class="small-muted">fish, reef, frogs, reptiles, small mammals, bugs, plants and rocks</span></summary>
+        <div class="eco-filters">
+          <label for="slSearch" class="quiz-label">Search names and wild relatives</label>
+          <input type="search" id="slSearch" class="jump-input" placeholder="e.g., hamster, coral, flytrap" autocomplete="off" />
+          <label for="slGroup" class="quiz-label">Group</label><select id="slGroup" class="handoff-sel"></select>
+          <label for="slLevel" class="quiz-label">Level</label><select id="slLevel" class="handoff-sel"></select>
+        </div>
+        <p class="small-muted" id="slShown" aria-live="polite"></p>
+        <div id="slList" class="eco-lib"></div>
+      </details>
+
+      <!-- Skip These / Think Twice -->
+      <details id="skipBox" class="think-twice panel">
+        <summary><strong>Skip These / Think Twice</strong> <span class="small-muted">common impulse buys, and better first choices</span></summary>
+        <div id="skipList" class="eco-lib"></div>
+        <p class="small-muted mt-1">Rules differ by place. <a href="#rules" class="inline-link">Check local rules before you buy →</a></p>
+      </details>
 
       <!-- Compare 2–3 species -->
       <section id="compareBox" class="panel compare-box" aria-labelledby="compare-h">
@@ -401,13 +545,13 @@
           <div class="think-item"><h4>Desk-height setups</h4><p>Put the tank where you can reach it sitting down. Use a small jug or a siphon with a pump bulb for water changes—no heavy lifting or bending.</p></div>
           <div class="think-item"><h4>Sealed or self-watering jars</h4><p>A closed moss jar or terrarium recycles its own water—no daily misting. Open it for a few minutes once or twice a week.</p></div>
           <div class="think-item"><h4>Marimo moss balls</h4><p>Ultra-forgiving: no filter, no heater. Cool water, indirect light and a water change every 1–2 weeks. Never dump the water or old balls outdoors—invasive zebra mussels have been found hiding in some marimo.</p></div>
-          <div class="think-item"><h4>Start with a $0 jar</h4><p>The Forager Window Jar below is a great first step with almost no daily work.</p></div>
+          <div class="think-item"><h4>Start with a free jar</h4><p>The Forager Window Jar below is a great first step with almost no daily work.</p></div>
         </div>
       </details>
 
-      <!-- $0 Forager Window Jar -->
+      <!-- Free Forager Window Jar -->
       <details id="foragerJar" class="panel think-twice jar-box">
-        <summary><img src="images/icon-forager-jar.png" alt="" class="sum-ic" width="56" height="53" /><strong>$0 Forager Window Jar &amp; Marimo</strong> <span class="small-muted">a living mini-garden for renters, no-pet homes, or a first step</span></summary>
+        <summary><img src="images/icon-forager-jar.png" alt="" class="sum-ic" width="56" height="53" /><strong>Free Forager Window Jar &amp; Marimo</strong> <span class="small-muted">a living mini-garden for renters, no-pet homes, or a first step</span></summary>
         <div class="jar-body">
           <p>No animals, no cost, no landlord problems—just a jar, a few stones and a pinch of moss. It teaches the same skills as a terrarium: light, water, air and patience.</p>
           <ol class="jar-steps">
@@ -438,11 +582,21 @@
         <h2 id="title-plan" class="view-title" tabindex="-1">Plan &amp; Shop — Store List</h2>
       </div>
       <div class="view-body">
+        <div id="hostNotes" class="alert-box host-notes no-print" role="note" hidden></div>
+        <p class="mx-plan-link no-print"><a href="#matrix" data-go="matrix" class="inline-link">Check tankmates in the Mix &amp; Match Matrix →</a></p>
         <div class="jump-bar no-print">
           <label for="jumpPlan" class="jump-lbl">Jump straight to a pet</label>
           <input type="search" id="jumpPlan" class="jump-input" placeholder="Type a pet… (e.g., gecko, shrimp, snake)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="jumpPlanList" aria-autocomplete="list" />
           <ul id="jumpPlanList" class="jump-list" role="listbox" hidden></ul>
         </div>
+        <details id="biomeFilter" class="biome-filter no-print">
+          <summary><span class="door-tag tag-green">🌿 Bioactive Biome</span> Filter: build templates &amp; clean-up crew</summary>
+          <div id="biomeChips" class="biome-chips"></div>
+        </details>
+        <details id="refFilter" class="biome-filter no-print">
+          <summary><span class="door-tag tag-green">🔬 Pro &amp; Breeder Lab</span> Reference &amp; Science modules</summary>
+          <div id="refChips" class="biome-chips"></div>
+        </details>
         <p class="view-lead no-print">Pick your creature to get a printable store list, a price estimate, and a start-to-end timeline.</p>
         <div class="no-print"><p class="ethos-note"><strong>Our materials ethos:</strong> We prioritize natural, lasting materials—glass, stone, ceramic, real wood, and live plants—and avoid unnecessary plastics wherever possible.</p></div>
 
@@ -479,7 +633,7 @@
           <img src="images/logo-print.png" alt="MiniPetLab.com" class="print-logo" width="30" height="30" />
           <div>
             <strong>MiniPetLab.com — Free Store List &amp; Care Guide</strong><br />
-            <small>Specs-first · Zero sponsors · Verify shelf prices in-store · General guidance, not vet advice · Care facts last checked Dec 2026</small>
+            <small>Specs-first · Zero sponsors · Verify shelf prices in-store · General guidance, not vet advice · <span id="printStamp">Care facts last checked Dec 2026</span></small>
           </div>
         </div>
 
@@ -487,9 +641,16 @@
           <div>
             <span id="sheetCategory" class="door-tag tag-green"></span>
             <span id="sheetDifficulty" class="door-tag tag-orange"></span>
-            <span id="sheetLegal" class="door-tag tag-red hidden">⚠ Banned in some areas</span>
+            <span id="sheetSize" class="door-tag tag-lav"></span>
+            <span id="sheetWater" class="door-tag tag-green" hidden></span>
+            <div id="tier1Chips" class="tier1-chips" role="group" aria-label="Before you buy: rules, hazards and confidence">
+              <span id="sheetLegal" class="door-tag tag-red hidden">⚠ Banned in some areas</span>
+              <span id="sheetHazard" class="door-tag tag-red" hidden></span>
+              <span id="sheetVerify" class="door-tag tag-orange">Draft specs: verify locally</span>
+            </div>
             <h3 id="sheetTitle"></h3>
             <p id="sheetSci" class="sci-name"></p>
+            <div id="changedBanner" class="alert-box changed-banner no-print" role="status" hidden></div>
           </div>
           <div class="sheet-actions no-print">
             <button type="button" class="btn btn-green btn-ic print-btn">
@@ -513,12 +674,19 @@
         </div>
 
         <!-- Family safety (hygiene, power, never release) -->
+        <details id="rulesDrawer" class="biome-filter rules-drawer no-print">
+          <summary>Rules &amp; sources <span class="small-muted">(your region, full legal text, citations, change history)</span></summary>
+          <p class="region-pick"><label for="regionSelect">📍 Your region</label> <select id="regionSelect"></select> <span class="small-muted">Saved on this device only.</span></p>
+          <div id="rulesDrawerBody"></div>
+        </details>
         <div id="safetyBox" class="safety-box"></div>
+          <div id="troubleRow" class="trouble-row no-print"></div>
 
         <!-- Lifespan Timeline -->
+        <div id="loopBox" class="loop-box" hidden></div>
         <div class="timeline-box">
           <h4>Start-to-End Lifetime Timeline</h4>
-          <div id="timelineSteps" class="timeline-grid"></div>
+        <div id="timelineSteps" class="timeline-grid"></div>
           <p id="ageNote" class="age-note hidden"></p>
         </div>
 
@@ -550,7 +718,7 @@
         </div>
 
         <!-- Price estimate (CAD or USD) -->
-        <div class="price-bar">
+        <div class="price-bar" id="priceBar">
           <div>
             <span>Trip 1 Setup (Approx.)</span>
             <strong id="priceSetup"></strong>
@@ -622,6 +790,8 @@
         <details id="feederBox" class="think-twice mt-1">
           <summary><strong>Feeder-Insect Care</strong> <span class="small-muted">keep crickets, roaches &amp; flies alive and healthy</span></summary>
           <div id="feederList" class="think-list"></div>
+          <h4 class="mt-1">Feeder &amp; clean-up colonies</h4>
+          <div id="colonyList" class="colony-grid"></div>
         </details>
         <details id="blackoutBox" class="think-twice mt-1">
           <summary><strong>Winter Blackout Kit</strong> <span class="small-muted" id="blackoutLabel"></span></summary>
@@ -691,6 +861,8 @@
             <svg class="ic" aria-hidden="true"><use href="#i-rock"/></svg>Rocks</button>
           <button type="button" class="tab-btn tab-calc" id="tabbtn-calc" data-tab="calc" role="tab" aria-selected="false" aria-controls="tab-calc" tabindex="-1">
             <svg class="ic" aria-hidden="true"><use href="#i-tank"/></svg>Desk &amp; Weight</button>
+          <button type="button" class="tab-btn tab-help" id="tabbtn-help" data-tab="help" role="tab" aria-selected="false" aria-controls="tab-help" tabindex="-1">
+            <span aria-hidden="true">🆘</span> Help Now</button>
         </div>
 
 
@@ -898,6 +1070,55 @@
           <p class="calc-step">3. Your answer:</p>
           <div id="calcOut" class="calc-out" aria-live="polite"></div>
           <p class="price-disclaimer mt-1">Estimates only. Rocks, wood and thick glass add more weight—check the manufacturer's numbers for big tanks.</p>
+          <section class="mini-calcs" aria-labelledby="mc-h">
+            <h3 id="mc-h">Heat, water &amp; power calculators</h3>
+            <p class="small-muted">Plain math from your own numbers. No brands, no shopping links. Rules of thumb are labelled.</p>
+            <details class="think-twice" open>
+              <summary><strong>Heater size estimator</strong></summary>
+              <div class="calc-grid">
+                <label>Tank volume <input type="number" id="hVol" min="1" step="1" value="40" inputmode="decimal" /></label>
+                <label>Units <select id="hUnit"><option value="L">litres</option><option value="gal">US gallons</option></select></label>
+                <label>Coldest room temp (°C) <input type="number" id="hRoom" step="0.5" value="18" inputmode="decimal" /></label>
+                <label>Target water temp (°C) <input type="number" id="hTarget" step="0.5" value="25" inputmode="decimal" /></label>
+                <label>Lid <select id="hLid"><option value="lid">Glass lid</option><option value="open">Open top or drafty room</option></select></label>
+              </div>
+              <div id="hOut" class="calc-out" aria-live="polite"></div>
+            </details>
+            <details class="think-twice">
+              <summary><strong>Evaporation &amp; top-off estimator</strong></summary>
+              <p class="small-muted">Mark the waterline, wait 24 hours, measure how far it dropped.</p>
+              <div class="calc-grid">
+                <label>Tank length (cm) <input type="number" id="eLen" min="1" value="60" inputmode="decimal" /></label>
+                <label>Tank width (cm) <input type="number" id="eWid" min="1" value="30" inputmode="decimal" /></label>
+                <label>Drop in 24 h (mm) <input type="number" id="eDrop" min="0" step="0.5" value="3" inputmode="decimal" /></label>
+                <label>Days you'll be away <input type="number" id="eDays" min="0" value="7" inputmode="decimal" /></label>
+              </div>
+              <div id="eOut" class="calc-out" aria-live="polite"></div>
+            </details>
+            <details class="think-twice">
+              <summary><strong>Power-outage runtime &amp; heat-loss prep</strong></summary>
+              <div class="calc-grid">
+                <label>Battery or power bank size (mAh) <input type="number" id="pMah" min="0" value="10000" inputmode="decimal" /></label>
+                <label>Battery voltage (V) <input type="number" id="pVolt" min="0" step="0.1" value="3.7" inputmode="decimal" /></label>
+                <label>Air pump power (watts, on its label) <input type="number" id="pWatt" min="0.1" step="0.1" value="1.5" inputmode="decimal" /></label>
+              </div>
+              <div id="pOut" class="calc-out" aria-live="polite"></div>
+              <ul class="small-list">
+                <li>Wrap the tank or enclosure in blankets, towels or foam board; keep the lid on.</li>
+                <li>Smaller tanks lose heat faster than big ones. Check the temperature every hour or two.</li>
+                <li>Heat packs go outside the enclosure, wrapped, never touching the animal or in the water.</li>
+                <li>Don't feed until heat is back. <a href="#help/heat" class="inline-link">Open the outage checklist →</a></li>
+              </ul>
+            </details>
+          </section>
+        </div>
+
+        <!-- TAB 7: HELP NOW (troubleshooting trees) -->
+        <div id="tab-help" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-help">
+          <h3>Help Now: what to check first</h3>
+          <p class="small-muted">Step-by-step checks for common emergencies. General care steps, not a diagnosis. When in doubt, call an exotic or aquatic vet.</p>
+          <div class="tree-pick" id="treePick"></div>
+          <div id="treeBox" class="tree-box" aria-live="polite"></div>
         </div>
       </div>
       </div>
@@ -1237,6 +1458,13 @@
         <div class="sheet-actions"><button type="button" class="btn btn-green btn-ic solo-print" data-print="cheatSheet"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> Print This Cheat Sheet</button></div>
       </details>
 
+      <!-- Check local rules: official starting points -->
+      <details id="rulesBox" class="panel think-twice">
+        <summary><strong>Check Local Rules</strong> <span class="small-muted">official places to verify before you buy</span></summary>
+        <p class="small-muted">Rules change and differ by province, state and city. These are official starting points, not legal advice. Also check your city or county bylaws, your lease, and your provincial or state wildlife and agriculture departments.</p>
+        <div id="rulesList"></div>
+      </details>
+
       <!-- Printables & Forms -->
       <details id="formsBox" class="panel think-twice forms-box">
         <summary><img src="images/icon-contracts.png" alt="" class="sum-ic" width="56" height="56" /><strong>Printables &amp; Forms</strong> <span class="small-muted">10 free one-page templates: bill of sale, leak-test slip, landlord letter, water log and more</span></summary>
@@ -1279,6 +1507,47 @@
     </section>
 
     <!-- ========== ABOUT (opened from the footer) ========== -->
+    <section id="view-matrix" class="view no-print" hidden aria-labelledby="title-matrix">
+      <div class="view-bar no-print">
+        <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
+        <h2 id="title-matrix" class="view-title" tabindex="-1">Mix &amp; Match Matrix</h2>
+      </div>
+      <div class="view-body">
+        <p class="mx-intro">Pick 2–6 animals, guilds, plants or setups. The matrix checks water type, temperature, pH, hardness, temperament, diet and who eats whom, straight from each care sheet's specs. It runs on your device; nothing is sent anywhere.</p>
+        <section class="mx-block" aria-labelledby="mxTitle">
+          <h3 id="mxTitle">1. Will these live together?</h3>
+          <div class="mx-pick">
+            <label for="mxSelect" class="sr-only">Add an animal, plant or setup</label>
+            <select id="mxSelect"></select>
+            <button type="button" class="btn btn-green" id="mxAdd" disabled>Add</button>
+            <button type="button" class="btn btn-ghost" id="mxClear">Clear</button>
+          </div>
+          <p id="mxCount" class="small-muted" aria-live="polite"></p>
+          <div id="mxChips" class="mx-chips"></div>
+          <div id="mxResult" role="status" aria-live="polite"></div>
+        </section>
+        <section class="mx-block" aria-labelledby="megaTitle">
+          <h3 id="megaTitle" tabindex="-1">2. Mega Master Quiz: build me a Starter Trio</h3>
+          <p class="small-muted">Main animal + plant or hardscape role + cleanup crew, matched by the same matrix. Effort tiers only, never prices.</p>
+          <form id="megaForm">
+            <fieldset class="mega-set"><legend>Space you have</legend><div id="megaSpace" class="mega-opts"></div></fieldset>
+            <fieldset class="mega-set"><legend>Setup or biome</legend><div id="megaSetup" class="mega-opts"></div></fieldset>
+            <fieldset class="mega-set"><legend>Effort</legend><div id="megaEffort" class="mega-opts"></div></fieldset>
+            <fieldset class="mega-set"><legend>Household and safety</legend><div class="mega-opts">
+              <label class="mega-opt"><input type="checkbox" id="megaKids" /> <span>Kids under 5 at home</span></label>
+              <label class="mega-opt"><input type="checkbox" id="megaImmune" /> <span>Someone 65+ or with a weak immune system</span></label>
+              <label class="mega-opt"><input type="checkbox" id="megaNoVenom" /> <span>No venomous or toxic animals</span></label>
+              <label class="mega-opt"><input type="checkbox" id="megaNoLive" /> <span>No live insects or frozen mice to feed</span></label>
+              <label class="mega-opt"><input type="checkbox" id="megaPets" /> <span>Cats or dogs at home</span></label>
+            </div></fieldset>
+            <p class="region-pick"><label for="megaRegion">📍 Your region</label> <select id="megaRegion"></select> <span class="small-muted">Skips animals listed as not allowed there.</span></p>
+            <button type="submit" class="btn btn-green">Build my Starter Trio</button>
+          </form>
+          <div id="megaOut" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
     <section id="view-about" class="view no-print" hidden aria-labelledby="title-about">
       <div class="view-bar no-print">
         <button type="button" class="back-btn" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Back to Home</button>
@@ -1409,13 +1678,16 @@
   <footer class="site-footer no-print">
     <div class="container footer-inner">
       <p class="foot-left"><img src="images/logo-mark.png" alt="" width="22" height="22" class="logo-on-light" /><img src="images/logo-mark-dark.png" alt="" width="22" height="22" class="logo-on-dark" /> <strong>minipetlab.com</strong><span class="fsep"> · </span><span class="nw">Hobby done right</span><span> · </span><span class="nw">Research-driven pet science</span></p>
-      <p class="foot-right"><span class="nw">100% Free · No Ads</span> · <span class="nw">General guidance, not vet advice</span> · <a href="#about" data-go="about" class="foot-about">About</a> · <a class="mail-link foot-mail" href="#community-lab">Contact</a></p>
+      <p class="foot-right"><span class="nw">100% Free · No Ads</span> · <span class="nw">Educational, not vet or legal advice</span> · <a href="https://creativecommons.org/licenses/by/4.0/" class="foot-about" rel="license noopener" target="_blank">Content: CC BY 4.0</a> · <a href="#about" data-go="about" class="foot-about">About</a> · <a href="staff/" class="foot-about">For store staff</a> · <a class="mail-link foot-mail" href="#community-lab">Contact</a></p>
     </div>
   </footer>
 
   <div id="soloPrint" class="solo-print-area" aria-hidden="true"></div>
 
   <script src="data.js"></script>
+  <script src="staff/staff-data.js"></script>
   <script src="app.js"></script>
+  <script src="staff/qrgen.js"></script>
+  <script src="matrix.js"></script>
 </body>
 </html>

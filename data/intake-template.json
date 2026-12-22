@@ -1,0 +1,32 @@
+{
+  "_readme": "Blank store intake template for MiniPetLab. Fill one copy per store response and keep it offline. Never publish store names, staff names, stock counts or prices. Nothing in this folder is loaded by the site, so the staff page's regional-context switch stays hidden until verified notes are copied into STAFF_REGION_NOTES in staff/staff-data.js.",
+  "templateVersion": "2026-12-21",
+  "received": "",
+  "region": { "country": "", "provinceOrState": "", "climateNote": "" },
+  "respondentRole": "",
+  "sells": { "freshwaterFish": false, "shrimpSnails": false, "amphibians": false, "reptiles": false, "inverts": false, "plantsMoss": false },
+  "topLabelNames": ["", "", "", "", "", "", "", "", "", ""],
+  "topReturnCauses": [
+    { "labelName": "", "commonReason": "" },
+    { "labelName": "", "commonReason": "" },
+    { "labelName": "", "commonReason": "" },
+    { "labelName": "", "commonReason": "" },
+    { "labelName": "", "commonReason": "" }
+  ],
+  "systemWater": [
+    { "system": "Freshwater fish", "ph": "", "gh": "", "kh": "", "tempC": "" },
+    { "system": "Shrimp rack", "ph": "", "gh": "", "kh": "", "tempC": "" },
+    { "system": "Coldwater", "ph": "", "gh": "", "kh": "", "tempC": "" }
+  ],
+  "inStoreFoods": "",
+  "copper": { "systemsEverTreated": "", "notes": "" },
+  "quarantineDays": "",
+  "winterBagTimeMinutes": "",
+  "policyLinesWanted": { "guarantee": false, "returns": false, "quarantineDone": false, "staffInitialsDate": false, "winterTransitWarning": false },
+  "staffDevice": "",
+  "topCustomerQuestions": ["", "", ""],
+  "topBeginnerMistakes": ["", "", ""],
+  "wouldUseDailyIf": "",
+  "verifiedRegionalNotes": [],
+  "okToContact": false
+}
